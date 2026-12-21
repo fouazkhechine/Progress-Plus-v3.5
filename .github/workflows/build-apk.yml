@@ -1,0 +1,141 @@
+name: Build & Sign Progress Plus APK
+
+on:
+  push:
+    branches: [ main, master ]
+    tags: [ 'v*' ]
+  workflow_dispatch:
+    inputs:
+      release_version:
+        description: 'Release tag (e.g. v3.2.0)'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Prepare Capacitor Android project
+        run: |
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
+          npx cap sync android
+          node scripts/setup-android-icons.mjs
+          node scripts/setup-android-background.mjs
+
+      - name: Sync Android version from package.json
+        run: |
+          node -e '
+            const fs = require("fs");
+            const pkg = JSON.parse(fs.readFileSync("package.json", "utf8"));
+            const parts = String(pkg.version || "3.2.0").split(".").map(n => parseInt(n, 10) || 0);
+            const verCode = parts[0] * 10000 + (parts[1] || 0) * 100 + (parts[2] || 0);
+            const gradlePath = "android/app/build.gradle";
+            let gradle = fs.readFileSync(gradlePath, "utf8");
+            gradle = gradle.replace(/versionCode\s+\d+/, `versionCode ${verCode}`);
+            gradle = gradle.replace(/versionName\s+"[^"]+"/, `versionName "${pkg.version}"`);
+            fs.writeFileSync(gradlePath, gradle, "utf8");
+            console.log(`Synced Android versionName=${pkg.version}, versionCode=${verCode}`);
+          '
+
+      - name: Build & Automatically Sign Release APK
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASS: ${{ secrets.KEYSTORE_PASS }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.KEY_PASS }}
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleRelease
+
+          RAW_APK="app/build/outputs/apk/release/app-release-unsigned.apk"
+          if [ ! -f "$RAW_APK" ]; then
+            RAW_APK="app/build/outputs/apk/release/app-release.apk"
+          fi
+
+          if [ -n "${KEYSTORE_BASE64:-}" ] && [ -n "${KEYSTORE_PASS:-}" ] && [ -n "${KEY_ALIAS:-}" ] && [ -n "${KEY_PASS:-}" ]; then
+            echo "Using persistent Release Keystore from GitHub Secrets..."
+            echo "$KEYSTORE_BASE64" | base64 -d > app/release.keystore
+            KS_PASS="$KEYSTORE_PASS"
+            KS_ALIAS="$KEY_ALIAS"
+            K_PASS="$KEY_PASS"
+          else
+            echo "Release secrets not configured; generating automatic signing keystore so APK is installable..."
+            KS_PASS="progress-auto-sign-pass"
+            KS_ALIAS="progress-release"
+            K_PASS="$KS_PASS"
+            keytool -genkeypair -v \
+              -keystore app/release.keystore \
+              -storetype PKCS12 \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -alias "$KS_ALIAS" \
+              -storepass "$KS_PASS" \
+              -keypass "$K_PASS" \
+              -dname "CN=Progress Plus, OU=Community, O=Progress Plus, L=Algiers, C=DZ"
+          fi
+
+          BUILD_TOOLS=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)
+          "$BUILD_TOOLS/zipalign" -f -v -p 4 "$RAW_APK" app/build/outputs/apk/release/app-release-aligned.apk
+          "$BUILD_TOOLS/apksigner" sign \
+            --v1-signing-enabled true \
+            --v2-signing-enabled true \
+            --v3-signing-enabled true \
+            --ks app/release.keystore \
+            --ks-pass "pass:$KS_PASS" \
+            --ks-key-alias "$KS_ALIAS" \
+            --key-pass "pass:$K_PASS" \
+            --out ../dist/Progress-Plus.apk \
+            app/build/outputs/apk/release/app-release-aligned.apk
+
+          "$BUILD_TOOLS/apksigner" verify --verbose ../dist/Progress-Plus.apk
+          rm -f app/release.keystore
+          ls -lh ../dist/Progress-Plus.apk
+
+      - name: Upload Signed Release APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Progress-Plus-Signed-APK
+          path: dist/Progress-Plus.apk
+          retention-days: 30
+
+      - name: Publish Release
+        if: startsWith(github.ref, 'refs/tags/v') || inputs.release_version != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG_NAME="${{ inputs.release_version }}"
+          if [ -z "$TAG_NAME" ]; then
+            TAG_NAME="${GITHUB_REF_NAME}"
+          fi
+          if gh release view "$TAG_NAME" >/dev/null 2>&1; then
+            gh release upload "$TAG_NAME" dist/Progress-Plus.apk --clobber
+          else
+            gh release create "$TAG_NAME" dist/Progress-Plus.apk \
+              --title "Progress Plus $TAG_NAME" \
+              --notes "إصدار Progress Plus $TAG_NAME — نسخة Release موقّعة تلقائياً وجاهزة للتثبيت. تطبيق مستقل (طرف ثالث) غير تابع للوزارة."
+          fi

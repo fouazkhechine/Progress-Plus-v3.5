@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark" data-accent="emerald">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B0F17" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://*.mesrs.dz https://*.onou.dz https://raw.githubusercontent.com; object-src 'none'; base-uri 'none'; form-action 'self';" />
+  <title>Progress Plus</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2310B981' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 10v6M2 10l10-5 10 5-10 5z'/%3E%3Cpath d='M6 12v5c3 3 9 3 12 0v-5'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Login View -->
+  <section id="loginView" class="login-shell hidden">
+    <div class="login-brand">
+      <div class="login-mark" aria-hidden="true">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+          <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+        </svg>
+      </div>
+      <h1>Progress Plus</h1>
+      <p class="login-sub">بوابة الطالب الجامعي الذكية • PROGRES &amp; ONOU</p>
+    </div>
+
+    <form id="loginForm" class="login-card" novalidate>
+      <div class="field">
+        <label for="loginUser">رقم التسجيل</label>
+        <input id="loginUser" class="input ltr" type="text" inputmode="numeric" autocomplete="username" required />
+      </div>
+      <div class="field">
+        <label for="loginPass">كلمة المرور</label>
+        <input id="loginPass" class="input ltr" type="password" autocomplete="current-password" required />
+      </div>
+      <label class="policy-check-row" for="loginPolicyCheck">
+        <input id="loginPolicyCheck" class="policy-checkbox" type="checkbox" />
+        <span class="policy-check-text">
+          أقرّ بأن التطبيق غير رسمي ومن تطوير طرف ثالث، وأوافق على
+          <button type="button" class="link-btn" data-action="open-policy">سياسة التطبيق وإخلاء المسؤولية</button>
+        </span>
+      </label>
+      <button id="loginBtn" type="submit" class="btn btn-primary">تسجيل الدخول</button>
+    </form>
+
+    <div class="login-disclaimer-foot">
+      تطبيق غير رسمي غير تابع لوزارة التعليم العالي والبحث العلمي أو الديوان الوطني للخدمات الجامعية.
+    </div>
+  </section>
+
+  <!-- Main App Shell -->
+  <div id="appShell" class="app-shell hidden">
+    <header class="topbar">
+      <h2 id="topbarTitle" class="topbar-title">الرئيسية</h2>
+      <div class="topbar-actions">
+        <button id="btnSyncNow" type="button" class="icon-btn" aria-label="تحديث البيانات">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 4 23 10 17 10"/>
+            <polyline points="1 20 1 14 7 14"/>
+            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+          </svg>
+        </button>
+        <button id="btnNotifs" type="button" class="icon-btn" aria-label="الإشعارات">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+          <span id="notifDot" class="notif-dot hidden"></span>
+        </button>
+        <button id="btnAccount" type="button" class="avatar-btn" aria-label="الحساب"></button>
+      </div>
+    </header>
+
+    <!-- 1. Home -->
+    <main id="view-home" class="view active">
+      <div id="homeHero" class="home-header"></div>
+
+      <section class="home-section">
+        <div class="home-sec-label">القادم في يومك</div>
+        <div class="card home-agenda-card">
+          <div id="homeNextClass" class="agenda-row" data-nav="study" data-study-sub="timetable"></div>
+          <div class="agenda-divider"></div>
+          <div id="homeNextBus" class="agenda-row" data-nav="transport"></div>
+        </div>
+      </section>
+
+      <section class="home-section">
+        <div class="home-sec-label">ملخص سريع</div>
+        <div class="bento-2">
+          <div id="homeGpaCard" class="card card-tap compact-metric" data-nav="study" data-study-sub="grades"></div>
+          <div id="homeMealsStat" class="card card-tap compact-metric" data-nav="meals"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 2. Cards -->
+    <main id="view-cards" class="view">
+      <div class="card-stage-wrap">
+        <div id="officialViewport" class="official-viewport is-vertical">
+          <div id="officialRotator" class="official-rotator" data-action="flip-card">
+            <div id="officialCard3d" class="official-card-3d">
+              <!-- Front Face: Student Card (1012x638 rotated -90deg) -->
+              <div class="official-face official-face-front">
+                <div class="of-rotated-canvas">
+                  <img class="official-bg" src="assets/cards/carteetu.jpg" alt="" />
+                  <div class="of-exact-layer">
+                    <div class="of-band-header">
+                      <img id="cardEtabLogo" class="of-exact-logo hidden" alt="" />
+                      <div class="of-exact-title-wrap">
+                        <div id="cardEtabAr" class="of-exact-title"></div>
+                      </div>
+                    </div>
+                    <div class="of-band-body">
+                      <div class="of-col-qr">
+                        <div id="cardQrFront" class="of-exact-qr"></div>
+                      </div>
+                      <div id="cardFrontInfo" class="of-col-fields"></div>
+                      <div class="of-col-photo">
+                        <div id="cardPhotoBox" class="of-exact-photo"></div>
+                      </div>
+                    </div>
+                    <div class="of-band-spacer"></div>
+                    <div class="of-band-footer">
+                      <div id="cardMatricule" class="of-exact-foot-txt ltr"></div>
+                      <div id="cardYear" class="of-exact-foot-txt rtl"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Back Face: Official Residence (carteback.jpg) / Transport (cartetransport.jpg) / Empty -->
+              <div class="official-face official-face-back">
+                <div class="of-rotated-canvas">
+                  <img id="cardBackBg" class="official-bg" src="assets/cards/carteback.jpg" alt="" />
+                  <div id="cardBackLayer" class="of-exact-layer">
+                    <div class="of-band-header">
+                      <img id="cardOnouLogo" class="of-exact-logo" src="assets/cards/onou.png" alt="" />
+                      <div class="of-exact-title-wrap">
+                        <div id="cardBackDou" class="of-exact-title"></div>
+                      </div>
+                    </div>
+                    <div class="of-band-body">
+                      <div class="of-col-qr">
+                        <div id="cardQrBack" class="of-exact-qr"></div>
+                      </div>
+                      <div id="cardBackInfo" class="of-col-fields"></div>
+                      <div class="of-col-photo">
+                        <div id="cardBackPhoto" class="of-exact-photo"></div>
+                      </div>
+                    </div>
+                    <div class="of-band-spacer"></div>
+                    <div class="of-band-footer">
+                      <div id="cardBackMatricule" class="of-exact-foot-txt ltr"></div>
+                      <div id="cardBackYear" class="of-exact-foot-txt rtl"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-controls">
+          <span class="card-hint">اضغط على البطاقة لقلبها</span>
+          <button type="button" class="btn btn-accent-soft" data-action="open-fs-card">
+            <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+            <span>ملء الشاشة</span>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- 3. Study -->
+    <main id="view-study" class="view">
+      <div class="seg" role="tablist">
+        <button type="button" class="seg-btn active" data-study-tab="grades">النقاط</button>
+        <button type="button" class="seg-btn" data-study-tab="bilan">الكشف</button>
+        <button type="button" class="seg-btn" data-study-tab="timetable">التوقيت</button>
+        <button type="button" class="seg-btn" data-study-tab="status">الوضعية</button>
+      </div>
+
+      <!-- Study: Grades & Appeals -->
+      <div id="study-grades" class="stack">
+        <div class="seg seg-subtle">
+          <button type="button" class="seg-btn active" data-grade-kind="exams">الامتحانات</button>
+          <button type="button" class="seg-btn" data-grade-kind="cc">المراقبة المستمرة</button>
+        </div>
+        <div id="gradesList" class="stack"></div>
+      </div>
+
+      <!-- Study: Bilans, Annual, Debts, GPA Calc -->
+      <div id="study-bilan" class="stack hidden">
+        <div id="bilanContainer" class="stack"></div>
+        <button type="button" class="btn btn-accent-soft" data-action="open-gpa-calc"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="8" y2="11.01"/><line x1="12" y1="11" x2="12" y2="11.01"/><line x1="16" y1="11" x2="16" y2="11.01"/><line x1="8" y1="15" x2="8" y2="15.01"/><line x1="12" y1="15" x2="12" y2="15.01"/><line x1="16" y1="15" x2="16" y2="15.01"/></svg><span>محاكي الاستدراك والنجاح</span></button>
+        <div id="debtsCard" class="card"></div>
+      </div>
+
+      <!-- Study: Timetable & Exam Schedule -->
+      <div id="study-timetable" class="stack hidden">
+        <div class="hero-row">
+          <div class="seg seg-subtle" style="flex:1">
+            <button type="button" class="seg-btn active" data-tt-mode="classes">الحصص</button>
+            <button type="button" class="seg-btn" data-tt-mode="exams">الامتحانات</button>
+          </div>
+          <button id="btnExportTT" type="button" class="btn btn-soft btn-sm" data-action="export-lockscreen" aria-label="تصدير لشاشة القفل"><svg class="svg-ico sm-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></button>
+          <button id="btnAddClass" type="button" class="btn btn-accent-soft btn-sm" data-action="open-add-class"><svg class="svg-ico sm-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><span>حصة</span></button>
+        </div>
+        <div id="ttClassesWrap" class="stack">
+          <div id="ttDayStrip" class="week-strip"></div>
+          <div id="ttDayList" class="stack"></div>
+        </div>
+        <div id="ttExamsWrap" class="stack hidden"></div>
+      </div>
+
+      <!-- Study: Groups, Quitus, Residence Renewal, Discipline -->
+      <div id="study-status" class="stack hidden">
+        <div id="statusGroupsCard" class="card"></div>
+        <div id="statusQuitusCard" class="card"></div>
+        <div id="statusAdminCard" class="card"></div>
+      </div>
+    </main>
+
+    <!-- 4. Meals -->
+    <main id="view-meals" class="view">
+      <div class="seg">
+        <button type="button" class="seg-btn active" data-meal-mode="manual">حجز يدوي</button>
+        <button type="button" class="seg-btn" data-meal-mode="auto">حجز تلقائي</button>
+      </div>
+
+      <!-- Manual Meal Booking (Up to 7 Consecutive Days) -->
+      <div id="meals-manual" class="card stack">
+        <div class="section-head" style="margin-bottom:2px;gap:8px;flex-wrap:wrap">
+          <span class="xs muted">اختر الأيام (حتى 7 أيام دفعة واحدة)</span>
+          <div style="display:flex;gap:6px;align-items:center">
+            <button id="btnSelectAllDays" type="button" class="btn btn-accent-soft btn-xs" data-action="select-all-manual-days">تحديد 7 أيام</button>
+            <button id="btnRefreshDepots" type="button" class="btn btn-soft btn-xs" data-action="refresh-meals">تحديث المطاعم</button>
+          </div>
+        </div>
+        <div id="manualDayPills" class="day-pills day-pills-7"></div>
+        <div id="depotsStatusBanner" class="hidden"></div>
+        <div id="manualSlots" class="stack"></div>
+        <button id="btnConfirmManualMeal" type="button" class="btn btn-primary" data-action="book-manual">تأكيد الحجز</button>
+      </div>
+
+      <!-- Auto Weekly Meal Booking -->
+      <div id="meals-auto" class="card stack hidden">
+        <div class="row-item">
+          <div>
+            <div class="bold">تفعيل الحجز التلقائي</div>
+            <div class="xs muted">يحجز وجباتك تلقائياً في الخلفية حتى 7 أيام</div>
+          </div>
+          <label class="switch">
+            <input id="autoMealToggle" type="checkbox" />
+            <span class="switch-track"></span>
+          </label>
+        </div>
+
+        <div class="bento-2">
+          <div class="field">
+            <label for="autoBatchDays">مدة الدفعة (الأقصى 7)</label>
+            <select id="autoBatchDays" class="select">
+              <option value="1">يوم واحد</option>
+              <option value="2">يومان متتاليان</option>
+              <option value="3">3 أيام متتالية</option>
+              <option value="4">4 أيام متتالية</option>
+              <option value="5">5 أيام متتالية</option>
+              <option value="6">6 أيام متتالية</option>
+              <option value="7">7 أيام كاملة</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="autoRenewThreshold">التجديد التلقائي عند</label>
+            <select id="autoRenewThreshold" class="select">
+              <option value="0">نفاد الحجوزات</option>
+              <option value="1">بقاء يوم واحد</option>
+              <option value="2">بقاء يومين</option>
+              <option value="3">بقاء 3 أيام</option>
+              <option value="4">بقاء 4 أيام</option>
+              <option value="5">بقاء 5 أيام</option>
+              <option value="6">بقاء 6 أيام</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="autoWeekStrip" class="week-strip"></div>
+        <div id="autoDaySlots" class="stack"></div>
+
+        <div class="hero-row">
+          <button type="button" class="btn btn-soft btn-sm" style="flex:1" data-action="copy-day-work">نسخ لأحد–خميس</button>
+          <button type="button" class="btn btn-soft btn-sm" style="flex:1" data-action="copy-day-all">نسخ لكل الأيام</button>
+        </div>
+        <button id="btnRunAutoNow" type="button" class="btn btn-primary" data-action="run-auto-now">حجز الدفعة الآن</button>
+      </div>
+
+      <!-- Upcoming Reservations -->
+      <div class="card">
+        <div class="section-head">
+          <h3>حجوزاتي</h3>
+          <span id="reservationsCount" class="tag">0</span>
+        </div>
+        <div id="reservationsList" class="stack"></div>
+      </div>
+    </main>
+
+    <!-- 5. Transport -->
+    <main id="view-transport" class="view">
+      <div class="search-bar">
+        <input id="busSearchInput" class="input" type="search" placeholder="ابحث عن خط أو محطة..." />
+        <button id="btnBusSearch" type="button" class="btn btn-accent-soft" data-action="search-bus">بحث</button>
+      </div>
+
+      <div class="hero-row">
+        <div class="seg seg-subtle" style="flex:1">
+          <button type="button" class="seg-btn active" data-bus-filter="all">الكل</button>
+          <button type="button" class="seg-btn" data-bus-filter="fav"><svg class="svg-ico sm-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 5.88 6.5.94-4.7 4.58 1.11 6.47L12 17.32l-5.81 3.05 1.11-6.47-4.7-4.58 6.5-.94L12 2.5z"/></svg><span>المحفوظة</span></button>
+        </div>
+        <button type="button" class="btn btn-accent-soft btn-sm" data-action="open-add-bus"><svg class="svg-ico sm-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><span>خط</span></button>
+      </div>
+
+      <div id="busList" class="stack"></div>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="التنقل الرئيسي">
+      <button type="button" class="nav-item active" data-nav="home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>الرئيسية</span>
+      </button>
+      <button type="button" class="nav-item" data-nav="cards">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        <span>بطاقاتي</span>
+      </button>
+      <button type="button" class="nav-item" data-nav="study">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        <span>الدراسة</span>
+      </button>
+      <button type="button" class="nav-item" data-nav="meals">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+        <span>الإطعام</span>
+      </button>
+      <button type="button" class="nav-item" data-nav="transport">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6v6"/><path d="M16 6v6"/><path d="M2 12h19.6"/><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/></svg>
+        <span>النقل</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Fullscreen Card Overlay -->
+  <div id="fsCardOverlay" class="fs-overlay hidden">
+    <button type="button" class="icon-btn fs-close" data-action="close-fs-card" aria-label="إغلاق">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <div id="fsCardMount" class="fs-stage"></div>
+
+  </div>
+
+  <!-- Reusable Dynamic Bottom Sheet -->
+  <div id="sheetBackdrop" class="sheet-backdrop hidden" data-action="close-sheet-backdrop">
+    <div id="sheetContent" class="sheet"></div>
+  </div>
+
+  <!-- Forced App Update Blocking Overlay -->
+  <div id="updateOverlay" class="update-overlay hidden"></div>
+
+  <script src="js/crypto.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/updater.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/views/home.js"></script>
+  <script src="js/views/cards.js"></script>
+  <script src="js/views/study.js"></script>
+  <script src="js/views/meals.js"></script>
+  <script src="js/views/transport.js"></script>
+  <script src="js/sheets.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

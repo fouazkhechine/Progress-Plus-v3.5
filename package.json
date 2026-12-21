@@ -1,0 +1,22 @@
+{
+  "name": "progress-plus",
+  "version": "3.5.0",
+  "description": "Progress Plus — PROGRES & ONOU",
+  "private": true,
+  "scripts": {
+    "cap:sync": "npx cap sync android",
+    "icons:setup": "node scripts/setup-android-icons.mjs",
+    "bg:setup": "node scripts/setup-android-background.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "6.1.2",
+    "@capacitor/core": "6.1.2",
+    "@capacitor/filesystem": "6.0.4",
+    "@capacitor/local-notifications": "6.1.0",
+    "@capacitor/preferences": "6.0.4",
+    "@capacitor/share": "6.0.4"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "6.1.2"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "appId": "dz.webetu.plus",
+  "appName": "Progress Plus",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#0B0F17",
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false
+  },
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    },
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_webetu",
+      "iconColor": "#10B981"
+    }
+  }
+}
