@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="dark" data-accent="emerald">
+<html lang="ar" dir="rtl" data-theme="light" data-accent="sky">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#0B0F17" />
+  <meta name="theme-color" content="#f4f7fc" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://*.mesrs.dz https://*.onou.dz https://raw.githubusercontent.com; object-src 'none'; base-uri 'none'; form-action 'self';" />
   <title>Progress Plus</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2310B981' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 10v6M2 10l10-5 10 5-10 5z'/%3E%3Cpath d='M6 12v5c3 3 9 3 12 0v-5'/%3E%3C/svg%3E" />
@@ -13,26 +13,29 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <!-- Login View -->
-  <section id="loginView" class="login-shell hidden">
-    <div class="login-brand">
-      <div class="login-mark" aria-hidden="true">
-        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
-          <path d="M6 12v5c3 3 9 3 12 0v-5"/>
-        </svg>
-      </div>
-      <h1>Progress Plus</h1>
-      <p class="login-sub">بوابة الطالب الجامعي الذكية • PROGRES &amp; ONOU</p>
+  <section id="loginView" class="login-shell wp-login hidden">
+    <div class="wp-login-brand">
+      <b>PROGRES</b> Progress Plus
     </div>
 
-    <form id="loginForm" class="login-card" novalidate>
+    <form id="loginForm" class="login-card wp-login-card" novalidate>
+      <div class="wp-login-head">
+        <h1>مرحباً بك</h1>
+        <p class="wp-hint">سجّل الدخول إلى فضاء الطالب الجامعي</p>
+      </div>
       <div class="field">
         <label for="loginUser">رقم التسجيل</label>
-        <input id="loginUser" class="input ltr" type="text" inputmode="numeric" autocomplete="username" required />
+        <div class="wp-field">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
+          <input id="loginUser" class="input ltr" type="text" inputmode="numeric" autocomplete="username" placeholder="رقم التسجيل" required />
+        </div>
       </div>
       <div class="field">
         <label for="loginPass">كلمة المرور</label>
-        <input id="loginPass" class="input ltr" type="password" autocomplete="current-password" required />
+        <div class="wp-field">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <input id="loginPass" class="input ltr" type="password" autocomplete="current-password" placeholder="كلمة المرور" required />
+        </div>
       </div>
       <label class="policy-check-row" for="loginPolicyCheck">
         <input id="loginPolicyCheck" class="policy-checkbox" type="checkbox" />
@@ -42,9 +45,13 @@
         </span>
       </label>
       <button id="loginBtn" type="submit" class="btn btn-primary">تسجيل الدخول</button>
+      <div class="wp-login-secure">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        <span>اتصال مشفّر مباشر بالخوادم الرسمية فقط</span>
+      </div>
     </form>
 
-    <div class="login-disclaimer-foot">
+    <div class="login-disclaimer-foot wp-login-foot">
       تطبيق غير رسمي غير تابع لوزارة التعليم العالي والبحث العلمي أو الديوان الوطني للخدمات الجامعية.
     </div>
   </section>
@@ -72,26 +79,42 @@
       </div>
     </header>
 
-    <!-- 1. Home -->
-    <main id="view-home" class="view active">
-      <div id="homeHero" class="home-header"></div>
+    <!-- 1. Home (WebEtu-PROGRES Layout) -->
+    <main id="view-home" class="view active wp-home">
+      <div id="homeHero"></div>
 
-      <section class="home-section">
-        <div class="home-sec-label">القادم في يومك</div>
-        <div class="card home-agenda-card">
-          <div id="homeNextClass" class="agenda-row" data-nav="study" data-study-sub="timetable"></div>
-          <div class="agenda-divider"></div>
-          <div id="homeNextBus" class="agenda-row" data-nav="transport"></div>
-        </div>
-      </section>
+      <div class="wp-heading">
+        <h2>وصول سريع</h2>
+      </div>
+      <div id="homeQuickGrid" class="wp-quick"></div>
 
-      <section class="home-section">
-        <div class="home-sec-label">ملخص سريع</div>
-        <div class="bento-2">
-          <div id="homeGpaCard" class="card card-tap compact-metric" data-nav="study" data-study-sub="grades"></div>
-          <div id="homeMealsStat" class="card card-tap compact-metric" data-nav="meals"></div>
-        </div>
-      </section>
+      <div class="wp-heading">
+        <h2>الحصة القادمة</h2>
+        <button type="button" class="wp-link" data-nav="study" data-study-sub="timetable">
+          <span>عرض الجدول</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+      </div>
+      <div id="homeNextClass" class="wp-box wp-line wp-class-card" data-nav="study" data-study-sub="timetable"></div>
+
+      <div class="wp-heading">
+        <h2>النقل الجامعي</h2>
+        <button type="button" class="wp-link" data-nav="transport">
+          <span>عرض الكل</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+      </div>
+      <div id="homeNextBus" class="wp-box wp-line" data-nav="transport"></div>
+
+      <div class="wp-heading">
+        <h2>الإطعام الجامعي</h2>
+        <button type="button" class="wp-link" data-nav="meals">
+          <span>عرض الكل</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+      </div>
+      <div id="homeMealsStat" class="wp-box" data-nav="meals"></div>
+      <div id="homeGpaCard" class="hidden"></div>
     </main>
 
     <!-- 2. Cards -->

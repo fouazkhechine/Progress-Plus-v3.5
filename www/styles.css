@@ -3219,3 +3219,599 @@ body {
   -webkit-backdrop-filter: blur(18px);
   box-shadow: var(--shadow-lg);
 }
+
+/* ===================================================================== */
+/* ====== WebEtu-PROGRES Applied UI Theme (Exact Match) ================ */
+/* ===================================================================== */
+
+:root,
+[data-theme="light"] {
+  --wp-bg: #f4f7fc;
+  --wp-surface: #ffffff;
+  --wp-ink: #102344;
+  --wp-muted: #60718c;
+  --wp-primary: #145ad5;
+  --wp-soft: #e8f1ff;
+  --wp-border: #e5ebf5;
+  --wp-success: #087754;
+  --wp-error: #c33244;
+  --wp-accent: #24b8e8;
+  --wp-nav: rgba(255, 255, 255, 0.93);
+  --wp-shadow: 0 3px 12px rgba(25, 55, 118, 0.045), 0 1px 3px rgba(22, 59, 117, 0.07);
+
+  --bg: var(--wp-bg);
+  --bg-subtle: #edf2fa;
+  --surface: var(--wp-surface);
+  --surface-2: var(--wp-bg);
+  --surface-3: #e3ebf7;
+  --topbar-bg: rgba(244, 247, 252, 0.88);
+  --nav-bg: var(--wp-nav);
+  --sheet-bg: var(--wp-surface);
+  --border: var(--wp-border);
+  --border-strong: #d5e0f0;
+  --border-subtle: var(--wp-border);
+  --text: var(--wp-ink);
+  --text-2: var(--wp-muted);
+  --text-3: #7888a3;
+  --accent: var(--wp-primary);
+  --accent-2: #1767da;
+  --accent-soft: var(--wp-soft);
+  --accent-glow: rgba(20, 90, 213, 0.18);
+  --accent-text: #ffffff;
+  --danger: var(--wp-error);
+  --danger-soft: rgba(195, 50, 68, 0.12);
+  --shadow: var(--wp-shadow);
+  --shadow-lg: 0 14px 36px rgba(25, 55, 118, 0.12), 0 2px 8px rgba(22, 59, 117, 0.06);
+}
+
+[data-theme="dark"] {
+  --wp-bg: #0b1220;
+  --wp-surface: #162238;
+  --wp-ink: #f3f7ff;
+  --wp-muted: #b0bfd9;
+  --wp-primary: #89b8ff;
+  --wp-soft: #203b65;
+  --wp-border: #253550;
+  --wp-success: #51e2ba;
+  --wp-error: #ff91a0;
+  --wp-accent: #24b8e8;
+  --wp-nav: rgba(21, 33, 55, 0.93);
+  --wp-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+
+  --bg: var(--wp-bg);
+  --bg-subtle: #10192b;
+  --surface: var(--wp-surface);
+  --surface-2: #10192b;
+  --surface-3: #223352;
+  --topbar-bg: rgba(11, 18, 32, 0.88);
+  --nav-bg: var(--wp-nav);
+  --sheet-bg: var(--wp-surface);
+  --border: var(--wp-border);
+  --border-strong: #314568;
+  --border-subtle: var(--wp-border);
+  --text: var(--wp-ink);
+  --text-2: var(--wp-muted);
+  --text-3: #8fa1bf;
+  --accent: #3d8bff;
+  --accent-2: #1767da;
+  --accent-soft: var(--wp-soft);
+  --accent-glow: rgba(61, 139, 255, 0.22);
+  --accent-text: #ffffff;
+  --danger: var(--wp-error);
+  --danger-soft: rgba(255, 145, 160, 0.14);
+  --shadow: var(--wp-shadow);
+  --shadow-lg: 0 18px 42px rgba(0, 0, 0, 0.42);
+}
+
+/* Preserve optional user-chosen accent swatches */
+[data-accent="emerald"] { --accent: #10B981; --accent-2: #0ea574; --accent-soft: rgba(16, 185, 129, 0.14); --accent-glow: rgba(16, 185, 129, 0.22); }
+[data-accent="sky"]     { --accent: #145ad5; --accent-2: #1767da; --accent-soft: var(--wp-soft); --accent-glow: rgba(20, 90, 213, 0.2); }
+[data-accent="violet"]  { --accent: #7750e9; --accent-2: #633de0; --accent-soft: rgba(119, 80, 233, 0.14); --accent-glow: rgba(119, 80, 233, 0.22); }
+[data-accent="amber"]   { --accent: #e87a0c; --accent-2: #d97706; --accent-soft: rgba(232, 122, 12, 0.14); --accent-glow: rgba(232, 122, 12, 0.22); }
+[data-accent="rose"]    { --accent: #ea5262; --accent-2: #e11d48; --accent-soft: rgba(234, 82, 98, 0.14); --accent-glow: rgba(234, 82, 98, 0.22); }
+
+body {
+  background: linear-gradient(165deg, var(--wp-soft), transparent 30%), var(--wp-bg);
+  background-attachment: fixed;
+  color: var(--wp-ink);
+  font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+}
+
+/* ====== WebEtu-PROGRES Login Screen ====== */
+#loginView.wp-login {
+  min-height: 100dvh;
+  max-width: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 28px 18px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(150deg, #113695, #1767da 55%, #1b9ad8);
+  color: #ffffff;
+}
+
+.wp-login-brand {
+  text-align: center;
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 24px;
+  color: #ffffff;
+}
+.wp-login-brand b {
+  letter-spacing: 1px;
+  font-weight: 900;
+}
+
+.wp-login-card {
+  width: 100%;
+  max-width: 400px;
+  background: #ffffff;
+  color: #102344;
+  border-radius: 26px;
+  padding: 24px 20px;
+  border: 0;
+  box-shadow: 0 20px 50px rgba(7, 24, 68, 0.28);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.wp-login-head h1 {
+  font-size: 21px;
+  font-weight: 900;
+  color: #102344;
+}
+.wp-hint {
+  font-size: 13px;
+  color: #60718c;
+  margin-top: 2px;
+}
+.wp-login-card label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #102344;
+}
+.wp-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 14px;
+  border: 1px solid #e5ebf5;
+  background: #f4f7fc;
+  padding: 0 12px;
+  min-height: 50px;
+  color: #60718c;
+  transition: border-color .16s ease, box-shadow .16s ease;
+}
+.wp-field:focus-within {
+  border-color: #145ad5;
+  box-shadow: 0 0 0 3px rgba(20, 90, 213, 0.14);
+}
+.wp-field .input {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 10px 4px;
+  color: #102344;
+  flex: 1;
+}
+.wp-field .input:focus {
+  box-shadow: none;
+  border: 0;
+  background: transparent;
+}
+.wp-login-card .policy-check-text {
+  color: #475569;
+  font-size: 11.5px;
+}
+.wp-login-card .link-btn {
+  color: #145ad5;
+}
+.wp-login-card .btn-primary {
+  background: #155ada;
+  color: #ffffff;
+  border-radius: 15px;
+  min-height: 48px;
+  box-shadow: 0 8px 20px rgba(21, 90, 218, 0.28);
+}
+.wp-login-secure {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 11.5px;
+  color: #60718c;
+  font-weight: 700;
+}
+.wp-login-foot {
+  color: rgba(255, 255, 255, 0.82);
+  max-width: 380px;
+  margin-top: 16px;
+}
+
+/* ====== App Shell & Topbar ====== */
+.app-shell {
+  max-width: 480px;
+  padding: 0 16px 96px;
+}
+
+.topbar {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: 0;
+  padding: 14px 2px 12px;
+  margin: 0;
+}
+
+.icon-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--wp-surface);
+  color: var(--wp-ink);
+  border: 0;
+  box-shadow: var(--wp-shadow);
+}
+
+.avatar-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid var(--wp-surface);
+  box-shadow: var(--wp-shadow);
+  background: var(--wp-soft);
+  color: var(--wp-primary);
+}
+
+/* ====== WebEtu-PROGRES Home View ====== */
+.wp-home {
+  gap: 0;
+}
+
+.wp-hero {
+  width: 100%;
+  display: block;
+  border: 0;
+  text-align: right;
+  cursor: pointer;
+  background:
+    linear-gradient(0deg, #07338fd9, transparent 38%),
+    linear-gradient(90deg, transparent 34%, #1050d2aa 66%, #1045bf),
+    url('assets/ui/campus.webp') left center / 100% 100% no-repeat,
+    #114ac0;
+  color: #ffffff;
+  border-radius: 23px;
+  padding: 18px 16px 13px;
+  box-shadow: 0 8px 20px rgba(19, 74, 184, 0.2);
+  transition: transform .18s ease;
+}
+.wp-hero:active { transform: scale(0.98); }
+
+.wp-hero-top {
+  padding-inline: 4px;
+}
+.wp-hero-sem {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #ffffff;
+}
+.wp-hero-lbl {
+  display: block;
+  color: #e1edff;
+  margin-top: 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.wp-hero-score {
+  display: inline-block;
+  color: #d6e7ff;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+  margin-top: 2px;
+}
+.wp-hero-score b {
+  color: #ffffff;
+  font-size: 33px;
+  letter-spacing: -1px;
+  font-weight: 800;
+}
+
+.wp-stats {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  background: rgba(16, 55, 150, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 13px;
+  min-height: 42px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.wp-stats > span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  flex: 1;
+}
+.wp-stats > span + span {
+  border-inline-start: 1px solid rgba(255, 255, 255, 0.3);
+}
+.wp-stats > span:first-child svg {
+  color: #7effda;
+}
+
+.wp-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 16px 2px 9px;
+  min-height: 30px;
+}
+.wp-heading h2 {
+  font-size: 16.5px;
+  font-weight: 800;
+  color: var(--wp-ink);
+}
+.wp-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  border: 0;
+  background: none;
+  color: var(--wp-primary);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.wp-quick {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.wp-box {
+  background: var(--wp-surface);
+  box-shadow: var(--wp-shadow);
+  border-radius: 18px;
+  padding: 15px 14px;
+  width: 100%;
+  border: 0;
+  color: var(--wp-ink);
+  cursor: pointer;
+  transition: transform .16s ease;
+}
+.wp-box:active { transform: scale(0.975); }
+
+.wp-quick-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 92px;
+  padding: 12px 6px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.wp-tile {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 15px;
+  background: var(--wp-soft);
+  color: var(--wp-primary);
+  flex: none;
+}
+.wp-tile.grades { background: #e7f0ff; color: #1762e9; }
+.wp-tile.time   { background: #eeeaff; color: #7750e9; }
+.wp-tile.exams  { background: #fff0de; color: #e87a0c; }
+.wp-tile.record { background: #dcf8f3; color: #019987; }
+.wp-tile.food   { background: #ffeaec; color: #ea5262; }
+.wp-tile.bus    { background: #e1f5ff; color: #028fcb; }
+
+[data-theme="dark"] .wp-tile {
+  background: color-mix(in srgb, currentColor 18%, var(--wp-surface));
+  filter: brightness(1.3);
+}
+
+.wp-line {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.wp-grow {
+  flex: 1;
+  min-width: 0;
+}
+.wp-grow strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wp-grow small {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--wp-muted);
+  margin-top: 3px;
+}
+.wp-meta {
+  display: flex !important;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.wp-class-card {
+  border-inline-start: 4px solid #236af2;
+  border-radius: 16px;
+}
+
+.wp-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--wp-success);
+  background: color-mix(in srgb, var(--wp-success) 12%, var(--wp-surface));
+  font-size: 11px;
+  border-radius: 20px;
+  padding: 5px 10px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.wp-badge-blue {
+  background: var(--wp-soft);
+  color: var(--wp-primary);
+}
+
+.wp-meal-cta {
+  margin-top: 12px;
+  width: 100%;
+  min-height: 44px;
+  border-radius: 14px;
+  background: var(--wp-soft);
+  color: var(--wp-primary);
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+/* ====== Cards, Tabs, Buttons & Nav (WebEtu-PROGRES Exact Feel) ====== */
+.card {
+  background: var(--wp-surface);
+  border: 0;
+  border-radius: 18px;
+  box-shadow: var(--wp-shadow);
+}
+
+.seg {
+  background: var(--wp-soft);
+  border: 0;
+  border-radius: 16px;
+  padding: 4px;
+  box-shadow: none;
+}
+.seg-btn.active {
+  background: var(--wp-surface);
+  color: var(--wp-primary);
+  box-shadow: var(--wp-shadow);
+  border: 0;
+}
+.seg-subtle {
+  background: var(--wp-soft);
+}
+
+.btn-primary {
+  background: #155ada;
+  color: #ffffff;
+  border: 0;
+  border-radius: 15px;
+  box-shadow: 0 6px 16px rgba(21, 90, 218, 0.24);
+}
+.btn-accent-soft {
+  background: var(--wp-soft);
+  color: var(--wp-primary);
+  border: 0;
+}
+.btn-accent-soft.active {
+  background: #155ada;
+  color: #ffffff;
+}
+
+.day-pills-7 .day-pill {
+  background: var(--wp-surface);
+  border: 1px solid var(--wp-border);
+  box-shadow: var(--wp-shadow);
+}
+.day-pills-7 .day-pill.active {
+  background: var(--wp-soft);
+  border-color: var(--wp-primary);
+  box-shadow: 0 4px 12px rgba(20, 90, 213, 0.14);
+}
+.day-pills-7 .day-pill.active .dp-day,
+.day-pills-7 .dp-check {
+  color: var(--wp-primary);
+}
+
+.meal-slot-row {
+  background: var(--wp-bg);
+  border: 1px solid var(--wp-border);
+}
+.meal-slot-row.is-on {
+  background: var(--wp-soft);
+  border-color: var(--wp-primary);
+  box-shadow: none;
+}
+
+/* ====== Bottom Navigation (WebEtu-PROGRES Docked Capsule) ====== */
+.bottom-nav {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  transform: none;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 9px 8px max(10px, env(safe-area-inset-bottom));
+  border-radius: 24px 24px 0 0;
+  background: var(--wp-nav);
+  border: 0;
+  box-shadow: 0 -3px 16px rgba(32, 56, 99, 0.08);
+}
+
+.nav-item {
+  border-radius: 16px;
+  padding: 4px 2px;
+  gap: 2px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--wp-muted);
+}
+.nav-item.active {
+  background: transparent;
+  color: var(--wp-primary);
+  font-weight: 800;
+}
+.nav-item svg {
+  width: 23px;
+  height: 23px;
+  padding: 4px 14px;
+  box-sizing: content-box;
+  border-radius: 20px;
+  transition: background .2s ease;
+}
+.nav-item.active svg {
+  background: var(--wp-soft);
+}
+
+/* ====== Bottom Sheet & Toast ====== */
+.sheet {
+  background: var(--wp-surface);
+  border-top: 0;
+  border-radius: 26px 26px 0 0;
+}
+.toast {
+  background: var(--wp-ink);
+  color: var(--wp-surface);
+  border: 0;
+  border-radius: 14px;
+}
