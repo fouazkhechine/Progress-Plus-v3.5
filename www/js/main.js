@@ -8,11 +8,20 @@
   function renderActiveView() {
     App.renderTopbarAvatar();
     App.updateNotifDot();
+    const topbar = App.$('appTopbar');
+    if (topbar) topbar.classList.toggle('hidden', App.ui.activeTab === 'home');
     if (App.ui.activeTab === 'home') App.renderHome();
     else if (App.ui.activeTab === 'cards') App.renderCards();
     else if (App.ui.activeTab === 'study') App.renderStudy();
     else if (App.ui.activeTab === 'meals') App.renderMeals();
     else if (App.ui.activeTab === 'transport') App.renderTransport();
+    else if (App.ui.activeTab === 'account') App.renderAccount();
+    if (global.WebetuI18n) global.WebetuI18n.scan(document.body);
+  }
+
+  function isSheetOpen() {
+    const backdrop = App.$('sheetBackdrop');
+    return Boolean(backdrop && !backdrop.classList.contains('hidden'));
   }
 
   function switchTab(tab) {
@@ -20,7 +29,10 @@
     App.ui.activeTab = tab;
     App.$('topbarTitle').textContent = App.TAB_TITLES[tab];
     document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === `view-${tab}`));
-    document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.nav === tab));
+    document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle(
+      'active',
+      b.dataset.nav === tab || (tab === 'cards' && b.dataset.nav === 'account')
+    ));
     renderActiveView();
     if (tab === 'meals' && App.state.session && App.state.profile && !App.state.depots.length && !App.ui.depotsLoading) {
       App.syncMealsData({ silent: false });
@@ -326,7 +338,8 @@
       state.theme = actEl.dataset.val;
       App.saveState();
       App.applyTheme();
-      App.openAccountSheet();
+      if (isSheetOpen()) App.openAccountSheet();
+      else renderActiveView();
       return;
     }
 
@@ -334,9 +347,22 @@
       state.accent = actEl.dataset.val;
       App.saveState();
       App.applyTheme();
-      App.openAccountSheet();
+      if (isSheetOpen()) App.openAccountSheet();
+      else renderActiveView();
       return;
     }
+
+    if (action === 'set-language') {
+      const lang = actEl.dataset.val;
+      state.language = lang;
+      App.saveState();
+      if (global.WebetuI18n) global.WebetuI18n.setLanguage(lang);
+      if (isSheetOpen()) App.openAccountSheet();
+      else renderActiveView();
+      return;
+    }
+
+    if (action === 'open-account-info') { App.openAccountInfoSheet(); return; }
 
     if (action === 'clear-notifs') {
       state.notifs = [];
@@ -801,8 +827,10 @@
   });
 
   App.$('btnSyncNow').addEventListener('click', () => { syncAllData({ silent: false, force: true }); });
-  App.$('btnAccount').addEventListener('click', App.openAccountSheet);
+  App.$('btnAccount').addEventListener('click', () => switchTab('account'));
   App.$('btnNotifs').addEventListener('click', App.openNotifsSheet);
+  const btnHomeNotifs = App.$('btnHomeNotifs');
+  if (btnHomeNotifs) btnHomeNotifs.addEventListener('click', App.openNotifsSheet);
   App.$('busSearchInput').addEventListener('keydown', (e) => {
     if (e.key === 'Enter') {
       e.preventDefault();
@@ -827,6 +855,11 @@
   // ====== Async Boot (Encrypted Storage + Update Check + Native Background Sync) ======
   async function init() {
     App.state = await global.WebetuStorage.loadPersistedState(App.defaultState);
+    if (global.WebetuI18n) {
+      const storedLang = global.WebetuI18n.storedLanguage();
+      App.state.language = storedLang || App.state.language || 'ar';
+      global.WebetuI18n.setLanguage(App.state.language);
+    }
     App.applyTheme();
 
     if (App.state.session && App.state.session.token) {

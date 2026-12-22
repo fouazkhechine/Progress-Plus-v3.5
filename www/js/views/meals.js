@@ -132,7 +132,7 @@
 
     $('reservationsList').innerHTML = Object.entries(byDate).map(([dt, list]) => `
       <div class="stack" style="gap:6px">
-        <div class="xs muted ltr" style="text-align:right;margin-top:4px">${escapeHtml(dt)}</div>
+        <div class="xs muted ltr" style="text-align:start;margin-top:4px">${escapeHtml(dt)}</div>
         ${list.map(r => {
           const mId = App.getReservationMealId(r);
           const meal = MEALS.find(m => m.id === mId);

@@ -46,14 +46,16 @@
   }
 
   function renderTopbarAvatar() {
-    const btn = App.$('btnAccount');
-    if (!btn) return;
     const photo = App.state.profile && App.state.profile.photoBase64;
-    if (App.isSafeImg(photo)) {
-      btn.innerHTML = `<img src="${photo}" alt="" />`;
-    } else {
-      btn.textContent = App.getStudentDisplay().initial;
-    }
+    ['btnAccount', 'homeAvatarBtn'].forEach((id) => {
+      const btn = App.$(id);
+      if (!btn) return;
+      if (App.isSafeImg(photo)) {
+        btn.innerHTML = `<img src="${photo}" alt="" />`;
+      } else {
+        btn.textContent = App.getStudentDisplay().initial;
+      }
+    });
   }
 
   function getCreditsCount() {
@@ -73,10 +75,16 @@
     const credits = getCreditsCount();
     const dateReadable = `${DAYS_AR[now.getDay()]} ${now.getDate()} ${MONTHS_AR[now.getMonth()]}`;
 
+    // Design home header: greeting + university
+    const greetEl = $('homeGreeting');
+    if (greetEl) greetEl.textContent = `${getGreeting(now.getHours())}، ${info.displayFirst || info.first}`;
+    const uniEl = $('homeUniversity');
+    if (uniEl) uniEl.textContent = info.displayEtab || info.etabAr;
+
     // 1. WebEtu-PROGRES Signature Campus Hero Card
     const heroEl = $('homeHero');
     if (heroEl) {
-      const semLabel = (gpa && gpa.label) ? gpa.label : `${getGreeting(now.getHours())}، ${info.first}`;
+      const semLabel = (gpa && gpa.label) ? gpa.label : `${getGreeting(now.getHours())}، ${info.displayFirst || info.first}`;
       const scoreHtml = gpa
         ? `<div class="wp-hero-score ltr"><b>${gpa.val.toFixed(2)}</b> / 20</div>`
         : `<div class="wp-hero-score ltr"><b>—</b> / 20</div>`;
@@ -86,7 +94,7 @@
         <button type="button" class="wp-hero" data-nav="study" data-study-sub="bilan">
           <div class="wp-hero-top">
             <span class="wp-hero-sem">${I.study}<span>${escapeHtml(semLabel)}</span></span>
-            <small class="wp-hero-lbl">${gpa ? 'المعدل العام' : escapeHtml(info.etabAr)}</small>
+            <small class="wp-hero-lbl">${gpa ? 'المعدل العام' : escapeHtml(info.displayEtab || info.etabAr)}</small>
             ${scoreHtml}
           </div>
           <div class="wp-stats">

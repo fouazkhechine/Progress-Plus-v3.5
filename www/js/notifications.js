@@ -70,7 +70,18 @@
     return false;
   }
 
-  async function safeSchedulePluginNotifs(plug, notifications) {
+  function translateNotifText(value) {
+    return (global.WebetuI18n && typeof global.WebetuI18n.translateText === 'function')
+      ? global.WebetuI18n.translateText(String(value == null ? '' : value))
+      : value;
+  }
+
+  async function safeSchedulePluginNotifs(plug, rawNotifications) {
+    const notifications = (rawNotifications || []).map(n => ({
+      ...n,
+      title: translateNotifText(n.title),
+      body: translateNotifText(n.body)
+    }));
     try {
       await plug.schedule({ notifications });
       return true;
@@ -395,8 +406,10 @@
 
   function updateNotifDot() {
     const unread = App.state.notifs.some(n => !n.read);
-    const dot = App.$('notifDot');
-    if (dot) dot.classList.toggle('hidden', !unread);
+    ['notifDot', 'homeNotifDot'].forEach((id) => {
+      const dot = App.$(id);
+      if (dot) dot.classList.toggle('hidden', !unread);
+    });
   }
 
   function pushNotif(title, body, { fireOs = true } = {}) {

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4f7fc" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://*.mesrs.dz https://*.onou.dz https://raw.githubusercontent.com; object-src 'none'; base-uri 'none'; form-action 'self';" />
-  <title>Progress-Plus-v3.5</title>
+  <title>Progress</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2310B981' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 10v6M2 10l10-5 10 5-10 5z'/%3E%3Cpath d='M6 12v5c3 3 9 3 12 0v-5'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -51,6 +51,12 @@
       </div>
     </form>
 
+    <div class="lang-switch" role="group" aria-label="اللغة" data-no-i18n>
+      <button type="button" class="lang-btn active" data-action="set-language" data-val="ar">العربية</button>
+      <button type="button" class="lang-btn" data-action="set-language" data-val="fr">Français</button>
+      <button type="button" class="lang-btn" data-action="set-language" data-val="en">English</button>
+    </div>
+
     <div class="login-disclaimer-foot wp-login-foot">
       تطبيق غير رسمي غير تابع لوزارة التعليم العالي والبحث العلمي أو الديوان الوطني للخدمات الجامعية.
     </div>
@@ -58,7 +64,10 @@
 
   <!-- Main App Shell -->
   <div id="appShell" class="app-shell hidden">
-    <header class="topbar">
+    <header class="topbar" id="appTopbar">
+      <button id="btnBackHome" type="button" class="icon-btn topbar-back" data-nav="home" aria-label="رجوع">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
       <h2 id="topbarTitle" class="topbar-title">الرئيسية</h2>
       <div class="topbar-actions">
         <button id="btnSyncNow" type="button" class="icon-btn" aria-label="تحديث البيانات">
@@ -81,6 +90,20 @@
 
     <!-- 1. Home (WebEtu-PROGRES Layout) -->
     <main id="view-home" class="view active wp-home">
+      <header class="wp-home-header">
+        <button type="button" id="homeAvatarBtn" class="avatar-btn wp-home-avatar" data-nav="account" aria-label="الحساب"></button>
+        <div class="wp-home-greet">
+          <h1 id="homeGreeting"></h1>
+          <small id="homeUniversity"></small>
+        </div>
+        <button type="button" class="icon-btn" data-nav="cards" aria-label="بطاقة الطالب">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><circle cx="8" cy="14" r="2"/><path d="M14 12h4M14 16h4"/></svg>
+        </button>
+        <button type="button" id="btnHomeNotifs" class="icon-btn" aria-label="الإشعارات">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span id="homeNotifDot" class="notif-dot hidden"></span>
+        </button>
+      </header>
       <div id="homeHero"></div>
 
       <div class="wp-heading">
@@ -344,15 +367,16 @@
       <div id="busList" class="stack"></div>
     </main>
 
+    <!-- 6. Account (design profile page) -->
+    <main id="view-account" class="view">
+      <div id="accountContent" class="stack"></div>
+    </main>
+
     <!-- Bottom Navigation -->
     <nav class="bottom-nav" aria-label="التنقل الرئيسي">
       <button type="button" class="nav-item active" data-nav="home">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
         <span>الرئيسية</span>
-      </button>
-      <button type="button" class="nav-item" data-nav="cards">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-        <span>بطاقاتي</span>
       </button>
       <button type="button" class="nav-item" data-nav="study">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
@@ -365,6 +389,10 @@
       <button type="button" class="nav-item" data-nav="transport">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6v6"/><path d="M16 6v6"/><path d="M2 12h19.6"/><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/></svg>
         <span>النقل</span>
+      </button>
+      <button type="button" class="nav-item" data-nav="account">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
+        <span>حسابي</span>
       </button>
     </nav>
   </div>
@@ -386,6 +414,7 @@
   <!-- Forced App Update Blocking Overlay -->
   <div id="updateOverlay" class="update-overlay hidden"></div>
 
+  <script src="js/i18n.js"></script>
   <script src="js/crypto.js"></script>
   <script src="js/storage.js"></script>
   <script src="js/api.js"></script>

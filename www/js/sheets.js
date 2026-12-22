@@ -49,7 +49,7 @@
 
     const accents = [
       { id: 'emerald', hex: '#10B981' },
-      { id: 'sky', hex: '#0EA5E9' },
+      { id: 'sky', hex: '#145ad5' },
       { id: 'violet', hex: '#8B5CF6' },
       { id: 'amber', hex: '#F59E0B' },
       { id: 'rose', hex: '#F43F5E' }
@@ -61,9 +61,20 @@
       <div class="settings-profile">
         <div class="settings-avatar">${avatarHtml}</div>
         <div class="settings-profile-info">
-          <div class="settings-name">${escapeHtml(info.fullAr)}</div>
-          <div class="settings-etab">${escapeHtml(info.etabAr)}</div>
+          <div class="settings-name">${escapeHtml(info.displayFull || info.fullAr)}</div>
+          <div class="settings-etab">${escapeHtml(info.displayEtab || info.etabAr)}</div>
           ${info.matricule ? `<span class="settings-matricule ltr">${escapeHtml(info.matricule)}</span>` : ''}
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <div class="settings-sec-title">اللغة</div>
+        <div class="settings-group">
+          <div class="seg seg-subtle lang-seg" data-no-i18n>
+            <button type="button" class="seg-btn ${(state.language || 'ar') === 'ar' ? 'active' : ''}" data-action="set-language" data-val="ar">العربية</button>
+            <button type="button" class="seg-btn ${(state.language || 'ar') === 'fr' ? 'active' : ''}" data-action="set-language" data-val="fr">Français</button>
+            <button type="button" class="seg-btn ${(state.language || 'ar') === 'en' ? 'active' : ''}" data-action="set-language" data-val="en">English</button>
+          </div>
         </div>
       </div>
 
@@ -72,9 +83,10 @@
         <div class="settings-group">
           <div class="settings-row">
             <span class="sm bold">الوضع</span>
-            <div class="seg seg-subtle" style="width:142px">
-              <button type="button" class="seg-btn ${state.theme === 'dark' ? 'active' : ''}" data-action="set-theme" data-val="dark">داكن</button>
+            <div class="seg seg-subtle" style="width:216px;max-width:64vw">
               <button type="button" class="seg-btn ${state.theme === 'light' ? 'active' : ''}" data-action="set-theme" data-val="light">فاتح</button>
+              <button type="button" class="seg-btn ${state.theme === 'dark' ? 'active' : ''}" data-action="set-theme" data-val="dark">داكن</button>
+              <button type="button" class="seg-btn ${(state.theme || 'system') === 'system' ? 'active' : ''}" data-action="set-theme" data-val="system">حسب النظام</button>
             </div>
           </div>
           <div class="settings-divider"></div>
@@ -148,6 +160,141 @@
       <div class="settings-version ltr">Progress Plus v${escapeHtml(App.APP_VERSION)}</div>
     `);
     refreshNotifDiagUI();
+  }
+
+
+  // ====== Account view (design profile page, real data) ======
+  const ACCOUNT_ICONS = {
+    card: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><circle cx="8" cy="14" r="2"/><path d="M14 12h4M14 16h4"/></svg>',
+    info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>',
+    status: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg>',
+    bell: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>',
+    chevron: '<svg class="account-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>'
+  };
+
+  function renderAccount() {
+    const { $, escapeHtml, isSafeImg, ICONS, state } = App;
+    const box = $('accountContent');
+    if (!box) return;
+    const info = App.getStudentDisplay();
+    const photo = state.profile && state.profile.photoBase64;
+    const avatarHtml = isSafeImg(photo)
+      ? `<img src="${photo}" alt="" />`
+      : `<span>${escapeHtml(info.initial)}</span>`;
+    const accents = [
+      { id: 'sky', hex: '#145ad5' },
+      { id: 'emerald', hex: '#10B981' },
+      { id: 'violet', hex: '#7750e9' },
+      { id: 'amber', hex: '#e87a0c' },
+      { id: 'rose', hex: '#ea5262' }
+    ];
+    const lang = state.language || 'ar';
+    const theme = state.theme || 'system';
+
+    box.innerHTML = `
+      <section class="card account-profile">
+        <div class="account-avatar">${avatarHtml}</div>
+        <h1 class="account-name">${escapeHtml(info.displayFull || info.fullAr)}</h1>
+        ${info.matricule ? `<div class="account-matricule ltr">${escapeHtml(info.matricule)}</div>` : ''}
+        <div class="account-etab">${escapeHtml(info.displayEtab || info.etabAr)}</div>
+      </section>
+
+      <section class="card account-rows">
+        <button type="button" class="account-row" data-nav="cards">
+          <span class="wp-tile exams">${ACCOUNT_ICONS.card}</span>
+          <span class="account-row-label">بطاقة الطالب</span>
+          ${ACCOUNT_ICONS.chevron}
+        </button>
+        <button type="button" class="account-row" data-action="open-account-info">
+          <span class="wp-tile grades">${ACCOUNT_ICONS.info}</span>
+          <span class="account-row-label">معلومات الحساب</span>
+          ${ACCOUNT_ICONS.chevron}
+        </button>
+        <button type="button" class="account-row" data-nav="study" data-study-sub="status">
+          <span class="wp-tile record">${ACCOUNT_ICONS.status}</span>
+          <span class="account-row-label">الوضعية الدراسية</span>
+          ${ACCOUNT_ICONS.chevron}
+        </button>
+      </section>
+
+      <div class="wp-heading"><h2>الإعدادات</h2></div>
+      <section class="card account-settings">
+        <div class="account-setting">
+          <div class="sm bold">اللغة</div>
+          <div class="seg seg-subtle lang-seg" data-no-i18n>
+            <button type="button" class="seg-btn ${lang === 'ar' ? 'active' : ''}" data-action="set-language" data-val="ar">العربية</button>
+            <button type="button" class="seg-btn ${lang === 'fr' ? 'active' : ''}" data-action="set-language" data-val="fr">Français</button>
+            <button type="button" class="seg-btn ${lang === 'en' ? 'active' : ''}" data-action="set-language" data-val="en">English</button>
+          </div>
+        </div>
+        <div class="settings-divider"></div>
+        <div class="account-setting">
+          <div class="sm bold">المظهر</div>
+          <div class="seg seg-subtle">
+            <button type="button" class="seg-btn ${theme === 'light' ? 'active' : ''}" data-action="set-theme" data-val="light">فاتح</button>
+            <button type="button" class="seg-btn ${theme === 'dark' ? 'active' : ''}" data-action="set-theme" data-val="dark">داكن</button>
+            <button type="button" class="seg-btn ${theme === 'system' ? 'active' : ''}" data-action="set-theme" data-val="system">حسب النظام</button>
+          </div>
+        </div>
+        <div class="settings-divider"></div>
+        <div class="settings-row">
+          <span class="sm bold">اللون الرئيسي</span>
+          <div class="swatches">
+            ${accents.map(a => `<button type="button" class="swatch ${state.accent === a.id ? 'active' : ''}" style="background:${a.hex}" data-action="set-accent" data-val="${a.id}" aria-label="${a.id}"></button>`).join('')}
+          </div>
+        </div>
+      </section>
+
+      <section class="card account-rows">
+        <button type="button" class="account-row" data-action="open-account">
+          <span class="wp-tile time">${ACCOUNT_ICONS.bell}</span>
+          <span class="account-row-label">تفضيلات الإشعارات</span>
+          ${ACCOUNT_ICONS.chevron}
+        </button>
+        <button type="button" class="account-row" data-action="open-policy">
+          <span class="wp-tile record">${ICONS.shield}</span>
+          <span class="account-row-label">الأمان</span>
+          ${ACCOUNT_ICONS.chevron}
+        </button>
+        <button type="button" class="account-row" data-action="check-app-update">
+          <span class="wp-tile grades">${SHEET_ICONS.update}</span>
+          <span class="account-row-label">التحقق من التحديثات</span>
+          ${ACCOUNT_ICONS.chevron}
+        </button>
+        <button type="button" class="account-row account-row-danger" data-action="logout">
+          <span class="wp-tile food">${SHEET_ICONS.logout}</span>
+          <span class="account-row-label">تسجيل الخروج</span>
+          ${ACCOUNT_ICONS.chevron}
+        </button>
+      </section>
+      <div class="settings-version ltr">Progress Plus v${escapeHtml(App.APP_VERSION)}</div>
+    `;
+    if (global.WebetuI18n) global.WebetuI18n.scan(box);
+  }
+
+  function openAccountInfoSheet() {
+    const { escapeHtml, openSheet } = App;
+    const info = App.getStudentDisplay();
+    const rows = [
+      ['الاسم', info.displayFull || info.fullAr],
+      ['رقم التسجيل', info.matricule || '—'],
+      ['الجامعة', info.displayEtab || info.etabAr],
+      ['الميدان', info.domaine],
+      ['الفرع', info.filiere],
+      ['المستوى', info.niveau || '—'],
+      ['السنة الجامعية', info.year],
+      ['تاريخ ومكان الميلاد', [String(info.birth || '').split(' ')[0], info.birthPlace].filter(Boolean).join('  ')]
+    ];
+    openSheet(`
+      <div class="sheet-title">معلومات الحساب</div>
+      <div class="stack">
+        ${rows.map(([k, v]) => `
+          <div class="row-item">
+            <span class="xs muted">${escapeHtml(k)}</span>
+            <span class="bold sm" style="text-align:end">${escapeHtml(v)}</span>
+          </div>`).join('')}
+      </div>
+    `);
   }
 
   function openPolicySheet(requireAccept = false) {
@@ -269,6 +416,8 @@
 
   Object.assign(App, {
     refreshNotifDiagUI,
+    renderAccount,
+    openAccountInfoSheet,
     openAccountSheet,
     openPolicySheet,
     openNotifsSheet,

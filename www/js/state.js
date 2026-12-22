@@ -17,7 +17,7 @@
     chevronLeft: '<svg class="svg-ico sm-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>'
   };
 
-  const APP_VERSION = '3.7.0';
+  const APP_VERSION = '3.8.0';
   const POLICY_VERSION = '2.6';
   const DAYS_AR = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
   const DAYS_SHORT = ['أحد', 'إثن', 'ثلا', 'أرب', 'خمي', 'جمع', 'سبت'];
@@ -31,7 +31,8 @@
     cards: 'بطاقاتي',
     study: 'الدراسة',
     meals: 'الإطعام',
-    transport: 'النقل'
+    transport: 'النقل',
+    account: 'حسابي'
   };
 
   const api = new global.WebetuAPI();
@@ -83,8 +84,9 @@
 
   function defaultState() {
     return {
-      theme: 'light',
+      theme: 'system',
       accent: 'sky',
+      language: (global.WebetuI18n && global.WebetuI18n.storedLanguage()) || 'ar',
       session: null,
       profile: null,
       study: {
@@ -155,16 +157,35 @@
     lastExportFileName: ''
   };
 
+  const systemThemeQuery = typeof matchMedia !== 'undefined'
+    ? matchMedia('(prefers-color-scheme: dark)') : null;
+  let systemThemeListenerBound = false;
+
+  function resolvedTheme() {
+    const pref = App.state.theme || 'system';
+    if (pref === 'system') return (systemThemeQuery && systemThemeQuery.matches) ? 'dark' : 'light';
+    return pref === 'dark' ? 'dark' : 'light';
+  }
+
   function applyTheme() {
-    document.documentElement.setAttribute('data-theme', App.state.theme || 'dark');
-    document.documentElement.setAttribute('data-accent', App.state.accent || 'emerald');
+    const resolved = resolvedTheme();
+    document.documentElement.setAttribute('data-theme', resolved);
+    document.documentElement.setAttribute('data-theme-pref', App.state.theme || 'system');
+    document.documentElement.setAttribute('data-accent', App.state.accent || 'sky');
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', App.state.theme === 'light' ? '#F3F6FB' : '#0B0F17');
+    if (meta) meta.setAttribute('content', resolved === 'dark' ? '#000000' : '#f4f7fc');
+    if (systemThemeQuery && !systemThemeListenerBound) {
+      systemThemeListenerBound = true;
+      const onChange = () => { if ((App.state.theme || 'system') === 'system') applyTheme(); };
+      if (typeof systemThemeQuery.addEventListener === 'function') systemThemeQuery.addEventListener('change', onChange);
+      else if (typeof systemThemeQuery.addListener === 'function') systemThemeQuery.addListener(onChange);
+    }
   }
 
   function openSheet(html) {
     $('sheetContent').innerHTML = `<div class="sheet-handle"></div>${html}`;
     $('sheetBackdrop').classList.remove('hidden');
+    if (global.WebetuI18n) global.WebetuI18n.scan($('sheetContent'));
   }
 
   function closeSheet(force = false) {
@@ -204,7 +225,19 @@
     const fullAr = `${nomAr} ${prenomAr}`.trim();
     const fullFr = `${nomFr} ${prenomFr}`.trim();
     const first = prenomAr || prenomFr || 'طالب';
+    const lang = (App.state && App.state.language) || 'ar';
+    const preferLatin = lang === 'fr' || lang === 'en';
+    const displayFirst = preferLatin ? (prenomFr || prenomAr || 'طالب') : first;
+    const displayFull = preferLatin
+      ? (`${nomFr} ${prenomFr}`.trim() || fullAr || 'طالب جامعي')
+      : (fullAr || fullFr || 'طالب جامعي');
+    const displayEtab = preferLatin
+      ? (dia.llEtablissementLatin || dia.llEtablissementArabe || 'الجامعة')
+      : (dia.llEtablissementArabe || 'الجامعة');
     return {
+      displayFirst,
+      displayFull,
+      displayEtab,
       nomAr: nomAr || nomFr || '—',
       prenomAr: prenomAr || prenomFr || '—',
       nomFr,
@@ -212,7 +245,7 @@
       fullAr: fullAr || fullFr || 'طالب جامعي',
       fullFr: fullFr || fullAr,
       first,
-      initial: first.charAt(0) || 'ط',
+      initial: displayFirst.charAt(0) || 'ط',
       birth: ind.dateNaissance || dia.individuDateNaissance || '—',
       birthPlace: ind.lieuNaissanceArabe || dia.individuLieuNaissanceArabe || '',
       etabAr: dia.llEtablissementArabe || 'الجامعة',
@@ -234,9 +267,11 @@
 
   function formatDepotLabel(d, fallbackId = '') {
     if (!d || typeof d !== 'object') return fallbackId ? `مطعم #${fallbackId}` : 'مطعم جامعي';
+    const lang = (App.state && App.state.language) || 'ar';
+    const arName = d.nameAR || d.nameAr || d.nomAr || d.depot_ar || d.libelleAr || d.designationAr;
+    const frName = d.nameFR || d.nameFr || d.nomFr || d.depot_fr || d.nom || d.libelle || d.designation || d.name;
     return String(
-      d.nameAR || d.nameAr || d.nomAr || d.depot_ar || d.libelleAr || d.designationAr ||
-      d.nameFR || d.nameFr || d.nomFr || d.depot_fr || d.nom || d.libelle || d.designation || d.name ||
+      (lang === 'ar' ? (arName || frName) : (frName || arName)) ||
       (fallbackId ? `مطعم #${fallbackId}` : 'مطعم جامعي')
     ).trim();
   }
@@ -264,7 +299,10 @@
 
   function getReservationDepotName(r) {
     if (!r) return 'مطعم جامعي';
-    return String(r.depot_ar || r.depot_fr || r.restoName || r.depot_name || getDepotName(r.idDepot ?? r.restoId)).trim();
+    const lang = (App.state && App.state.language) || 'ar';
+    return String((lang === 'ar'
+      ? (r.depot_ar || r.depot_fr)
+      : (r.depot_fr || r.depot_ar)) || r.restoName || r.depot_name || getDepotName(r.idDepot ?? r.restoId)).trim();
   }
 
   function parseMinutes(hhmm) {
@@ -297,7 +335,9 @@
     return {
       id: `off_${item.id || `${day}_${rawStart}`}`,
       day,
-      title: item.matiereAr || item.mcLibelleAr || item.matiere || item.matiereFr || item.apLibelleAr || item.ap || item.apCode || 'حصة',
+      title: (((App.state && App.state.language) === 'fr' || (App.state && App.state.language) === 'en')
+        ? (item.matiereFr || item.mcLibelleFr || item.matiereAr || item.mcLibelleAr)
+        : (item.matiereAr || item.mcLibelleAr || item.matiere || item.matiereFr)) || item.apLibelleAr || item.ap || item.apCode || 'حصة',
       start: rawStart.slice(0, 5),
       end: rawEnd.slice(0, 5),
       room: item.refLieuDesignation || item.salle || item.location || '',
@@ -367,7 +407,11 @@
     const latest = bilans[bilans.length - 1] || ann;
     if (!latest) return null;
     const val = Number(latest.moyenne ?? latest.moyenneGenerale ?? latest.moyenneSn);
-    return Number.isFinite(val) ? { val, label: latest.periodeLibelleAr || latest.periodeLibelleFr || 'المعدل' } : null;
+    const lang = (App.state && App.state.language) || 'ar';
+    const label = lang === 'ar'
+      ? (latest.periodeLibelleAr || latest.periodeLibelleFr)
+      : (latest.periodeLibelleFr || latest.periodeLibelleAr);
+    return Number.isFinite(val) ? { val, label: label || 'المعدل' } : null;
   }
 
   function getAbsenceKey(c) {

@@ -218,15 +218,16 @@
     };
 
     const info = App.getStudentDisplay();
-    ctx.direction = 'rtl';
+    const tr = (value) => (global.WebetuI18n ? global.WebetuI18n.translateText(value) : value);
+    ctx.direction = (App.state.language === 'fr' || App.state.language === 'en') ? 'ltr' : 'rtl';
     ctx.textAlign = 'right';
     ctx.fillStyle = '#10B981';
     ctx.font = '800 32px Cairo, sans-serif';
-    ctx.fillText('جدول الحصص الأسبوعي', W - 76, 405);
+    ctx.fillText(tr('جدول الحصص الأسبوعي'), W - 76, 405);
 
     ctx.fillStyle = '#94A3B8';
     ctx.font = '700 24px Cairo, sans-serif';
-    ctx.fillText(`${info.fullAr} • ${info.year}`, W - 76, 448);
+    ctx.fillText(`${info.displayFull || info.fullAr} • ${info.year}`, W - 76, 448);
 
     const activeDays = [0, 1, 2, 3, 4, 5, 6].filter(d => App.getAllClassesForDay(d).length > 0);
     let y = 495;
@@ -236,7 +237,7 @@
       ctx.fillStyle = '#94A3B8';
       ctx.textAlign = 'center';
       ctx.font = '700 32px Cairo, sans-serif';
-      ctx.fillText('لا توجد حصص مسجلة بعد', W / 2, y + 86);
+      ctx.fillText(tr('لا توجد حصص مسجلة بعد'), W / 2, y + 86);
     } else {
       for (const d of activeDays) {
         const classes = App.getAllClassesForDay(d);
@@ -248,7 +249,7 @@
         ctx.fillStyle = '#10B981';
         ctx.textAlign = 'center';
         ctx.font = '900 24px Cairo, sans-serif';
-        ctx.fillText(DAYS_AR[d], W - 169, y + 49);
+        ctx.fillText(tr(DAYS_AR[d]), W - 169, y + 49);
 
         let cy = y + 82;
         for (const c of classes) {
@@ -312,10 +313,10 @@
         const fileUri = writeRes && writeRes.uri;
         if (fileUri && plugins.Share && typeof plugins.Share.share === 'function') {
           await plugins.Share.share({
-            title: 'جدول الحصص الأسبوعي — Progress Plus',
-            text: 'جدول الحصص لشاشة القفل',
+            title: (global.WebetuI18n ? global.WebetuI18n.translateText('جدول الحصص الأسبوعي — Progress Plus') : 'جدول الحصص الأسبوعي — Progress Plus'),
+            text: (global.WebetuI18n ? global.WebetuI18n.translateText('جدول الحصص لشاشة القفل') : 'جدول الحصص لشاشة القفل'),
             files: [fileUri],
-            dialogTitle: 'حفظ أو مشاركة جدول الحصص'
+            dialogTitle: (global.WebetuI18n ? global.WebetuI18n.translateText('حفظ أو مشاركة جدول الحصص') : 'حفظ أو مشاركة جدول الحصص')
           });
           showToast('تم تجهيز الصورة للمشاركة أو الحفظ', 'ok');
           return;
@@ -341,7 +342,7 @@
       const blob = await res.blob();
       const file = new File([blob], fileName, { type: 'image/png' });
       if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
-        await navigator.share({ files: [file], title: 'جدول الحصص الأسبوعي' });
+        await navigator.share({ files: [file], title: (global.WebetuI18n ? global.WebetuI18n.translateText('جدول الحصص الأسبوعي') : 'جدول الحصص الأسبوعي') });
         showToast('تمت مشاركة الصورة بنجاح', 'ok');
         return;
       }
