@@ -20,7 +20,7 @@ const valuesDir = path.join(resDir, 'values');
 fs.mkdirSync(valuesDir, { recursive: true });
 fs.writeFileSync(
   path.join(valuesDir, 'ic_launcher_background.xml'),
-  '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#0B282B</color>\n</resources>\n',
+  '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#B7D4FC</color>\n</resources>\n',
   'utf8'
 );
 
