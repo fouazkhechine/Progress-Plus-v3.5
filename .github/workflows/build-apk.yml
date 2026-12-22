@@ -1,4 +1,4 @@
-name: Build & Sign Progress Plus APK
+name: Build & Release Progress APK
 
 on:
   push:
@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       release_version:
-        description: 'Release tag (e.g. v3.2.0)'
+        description: 'Release tag (e.g. v3.8.0)'
         required: false
-        default: ''
+        default: 'v3.8.0'
         type: string
 
 permissions:
@@ -109,33 +109,37 @@ jobs:
             --ks-pass "pass:$KS_PASS" \
             --ks-key-alias "$KS_ALIAS" \
             --key-pass "pass:$K_PASS" \
-            --out ../dist/Progress-Plus.apk \
+            --out ../dist/progress.apk \
             app/build/outputs/apk/release/app-release-aligned.apk
 
-          "$BUILD_TOOLS/apksigner" verify --verbose ../dist/Progress-Plus.apk
+          "$BUILD_TOOLS/apksigner" verify --verbose ../dist/progress.apk
           rm -f app/release.keystore
-          ls -lh ../dist/Progress-Plus.apk
+          ls -lh ../dist/progress.apk
 
       - name: Upload Signed Release APK
         uses: actions/upload-artifact@v4
         with:
-          name: Progress-Plus-Signed-APK
-          path: dist/Progress-Plus.apk
+          name: progress-apk
+          path: dist/progress.apk
           retention-days: 30
 
       - name: Publish Release
-        if: startsWith(github.ref, 'refs/tags/v') || inputs.release_version != ''
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           TAG_NAME="${{ inputs.release_version }}"
           if [ -z "$TAG_NAME" ]; then
-            TAG_NAME="${GITHUB_REF_NAME}"
+            case "$GITHUB_REF" in
+              refs/tags/*) TAG_NAME="${GITHUB_REF_NAME}" ;;
+              *) TAG_NAME="v$(node -p "require('./package.json').version")" ;;
+            esac
           fi
+          echo "Publishing Progress $TAG_NAME with progress.apk"
           if gh release view "$TAG_NAME" >/dev/null 2>&1; then
-            gh release upload "$TAG_NAME" dist/Progress-Plus.apk --clobber
+            gh release upload "$TAG_NAME" dist/progress.apk --clobber
+            gh release edit "$TAG_NAME" --title "Progress $TAG_NAME"
           else
-            gh release create "$TAG_NAME" dist/Progress-Plus.apk \
-              --title "Progress Plus $TAG_NAME" \
-              --notes "إصدار Progress Plus $TAG_NAME — نسخة Release موقّعة تلقائياً وجاهزة للتثبيت. تطبيق مستقل (طرف ثالث) غير تابع للوزارة."
+            gh release create "$TAG_NAME" dist/progress.apk \
+              --title "Progress $TAG_NAME" \
+              --notes "Progress $TAG_NAME — new WebEtu design, Arabic/French/English, pure-black dark mode. Signed release APK (progress.apk), ready to install. Independent third-party app, not affiliated with MESRS or ONOU."
           fi
