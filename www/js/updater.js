@@ -2,8 +2,8 @@
   'use strict';
 
   const App = global.WebetuApp;
-  const VERSION_MANIFEST_URL = '';
-  const FALLBACK_APK_URL = '';
+  const VERSION_MANIFEST_URL = 'https://raw.githubusercontent.com/fouazkhechine/Progress-Plus-v3.5/main/version.json';
+  const FALLBACK_APK_URL = 'https://github.com/fouazkhechine/Progress-Plus-v3.5/releases/latest/download/progress.apk';
   const ALLOWED_UPDATE_HOSTS = ['github.com', 'raw.githubusercontent.com', 'objects.githubusercontent.com'];
 
   function parseSemver(v) {

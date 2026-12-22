@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4f7fc" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://*.mesrs.dz https://*.onou.dz https://raw.githubusercontent.com; object-src 'none'; base-uri 'none'; form-action 'self';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.mesrs.dz https://*.onou.dz https://raw.githubusercontent.com; object-src 'none'; base-uri 'none'; form-action 'self';" />
   <title>Progress</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2310B981' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 10v6M2 10l10-5 10 5-10 5z'/%3E%3Cpath d='M6 12v5c3 3 9 3 12 0v-5'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="styles.css" />
@@ -12,54 +12,51 @@
 <body>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <!-- Login View -->
+  <!-- Login View (WebEtu-Login design, applied exactly) -->
   <section id="loginView" class="login-shell wp-login hidden">
-    <div class="wp-login-brand">
-      <b>PROGRES</b> Progress Plus
+    <div class="loginScene">
+      <div class="campusSky" aria-hidden="true"><span></span></div>
+      <div class="loginBar">
+        <div dir="ltr" class="loginBrand" data-no-i18n><b>PROGRES</b> WebEtu</div>
+        <button type="button" class="language" data-action="open-login-language" aria-label="اللغة"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg><span id="loginLangLabel" data-no-i18n>Français</span></button>
+      </div>
     </div>
 
-    <form id="loginForm" class="login-card wp-login-card" novalidate>
-      <div class="wp-login-head">
-        <h1>مرحباً بك</h1>
-        <p class="wp-hint">سجّل الدخول إلى فضاء الطالب الجامعي</p>
+    <form id="loginForm" class="loginSheet" novalidate autocomplete="off">
+      <div class="loginSeal"><svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></div>
+      <div class="welcome">
+        <h1>مرحباً بعودتك</h1>
+        <small>سجّل الدخول إلى فضاء الطالب</small>
       </div>
-      <div class="field">
+      <div class="credential">
         <label for="loginUser">رقم التسجيل</label>
-        <div class="wp-field">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
-          <input id="loginUser" class="input ltr" type="text" inputmode="numeric" autocomplete="username" placeholder="رقم التسجيل" required />
-        </div>
+        <div class="field"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><input id="loginUser" class="ltr" type="text" inputmode="numeric" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="أدخل رقم التسجيل" required /></div>
       </div>
-      <div class="field">
+      <div class="credential">
         <label for="loginPass">كلمة المرور</label>
-        <div class="wp-field">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-          <input id="loginPass" class="input ltr" type="password" autocomplete="current-password" placeholder="كلمة المرور" required />
-        </div>
+        <div class="field"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="16" r="1"/><rect x="3" y="10" width="18" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/></svg><input id="loginPass" class="ltr" type="password" autocomplete="current-password" placeholder="أدخل كلمة المرور" required /><button type="button" class="ib" data-action="toggle-login-password" aria-label="عرض أو إخفاء كلمة المرور" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg></button></div>
       </div>
-      <label class="policy-check-row" for="loginPolicyCheck">
+      <label class="remember" for="loginRemember"><input type="checkbox" id="loginRemember" /><span><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>تذكرني</label>
+      <label class="policy-check-row login-policy" for="loginPolicyCheck">
         <input id="loginPolicyCheck" class="policy-checkbox" type="checkbox" />
         <span class="policy-check-text">
           أقرّ بأن التطبيق غير رسمي ومن تطوير طرف ثالث، وأوافق على
           <button type="button" class="link-btn" data-action="open-policy">سياسة التطبيق وإخلاء المسؤولية</button>
         </span>
       </label>
-      <button id="loginBtn" type="submit" class="btn btn-primary">تسجيل الدخول</button>
-      <div class="wp-login-secure">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-        <span>اتصال مشفّر مباشر بالخوادم الرسمية فقط</span>
-      </div>
+      <div id="loginError" role="alert"></div>
+      <button id="loginBtn" type="submit" class="primary"><span>تسجيل الدخول</span><span class="login-arrow"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></span></button>
+      <small class="loginNote"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg><span>اتصال مشفّر مباشر بالخوادم الرسمية فقط</span></small>
+      <small class="loginDisclaimer">تطبيق غير رسمي غير تابع لوزارة التعليم العالي والبحث العلمي أو الديوان الوطني للخدمات الجامعية.</small>
+      <div class="loginCredit" dir="ltr" data-no-i18n>by Fouaz</div>
     </form>
 
-    <div class="lang-switch" role="group" aria-label="اللغة" data-no-i18n>
-      <button type="button" class="lang-btn active" data-action="set-language" data-val="ar">العربية</button>
-      <button type="button" class="lang-btn" data-action="set-language" data-val="fr">Français</button>
-      <button type="button" class="lang-btn" data-action="set-language" data-val="en">English</button>
-    </div>
-
-    <div class="login-disclaimer-foot wp-login-foot">
-      تطبيق غير رسمي غير تابع لوزارة التعليم العالي والبحث العلمي أو الديوان الوطني للخدمات الجامعية.
-    </div>
+    <dialog id="loginLangDialog" class="login-lang-dialog">
+      <div class="line"><h2 class="grow">اللغة</h2><button type="button" class="ib" data-action="close-login-language" aria-label="إغلاق"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+      <button type="button" class="pair" data-action="set-language" data-val="ar"><span data-no-i18n>العربية</span><span class="lang-check"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></button>
+      <button type="button" class="pair" data-action="set-language" data-val="fr"><span data-no-i18n>Français</span><span class="lang-check"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></button>
+      <button type="button" class="pair" data-action="set-language" data-val="en"><span data-no-i18n>English</span><span class="lang-check"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></button>
+    </dialog>
   </section>
 
   <!-- Main App Shell -->

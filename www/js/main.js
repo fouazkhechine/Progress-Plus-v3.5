@@ -232,6 +232,32 @@
     App.$('loginView').classList.remove('hidden');
   }
 
+  // ====== Login screen extras (WebEtu-Login design) ======
+  const LOGIN_REMEMBER_KEY = 'progress_remembered_matricule';
+  const LOGIN_EYE_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>';
+  const LOGIN_HIDE_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></svg>';
+  const LOGIN_ARROW_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>';
+
+  function setLoginError(msg) {
+    const el = App.$('loginError');
+    if (el) el.textContent = msg || '';
+  }
+
+  function updateLoginLangLabel(lang) {
+    const el = App.$('loginLangLabel');
+    if (el) el.textContent = lang === 'ar' ? 'Français' : 'العربية';
+  }
+
+  function initLoginExtras() {
+    const userEl = App.$('loginUser');
+    const remEl = App.$('loginRemember');
+    let remembered = '';
+    try { remembered = localStorage.getItem(LOGIN_REMEMBER_KEY) || ''; } catch (_) {}
+    if (remembered && userEl && !userEl.value) userEl.value = remembered;
+    if (remEl) remEl.checked = !!remembered;
+    updateLoginLangLabel(App.state.language || 'ar');
+  }
+
   function showAppShell() {
     App.$('loginView').classList.add('hidden');
     App.$('appShell').classList.remove('hidden');
@@ -299,9 +325,34 @@
       return;
     }
 
+    const langDialog = $('loginLangDialog');
+    if (langDialog && e.target === langDialog) { langDialog.close(); return; }
+
     const actEl = e.target.closest('[data-action]');
     if (!actEl) return;
     const action = actEl.dataset.action;
+
+    if (action === 'open-login-language') {
+      const dlg = $('loginLangDialog');
+      if (dlg && typeof dlg.showModal === 'function' && !dlg.open) dlg.showModal();
+      return;
+    }
+
+    if (action === 'close-login-language') {
+      const dlg = $('loginLangDialog');
+      if (dlg && dlg.open) dlg.close();
+      return;
+    }
+
+    if (action === 'toggle-login-password') {
+      const input = $('loginPass');
+      if (input) {
+        input.type = input.type === 'text' ? 'password' : 'text';
+        actEl.setAttribute('aria-pressed', String(input.type === 'text'));
+        actEl.innerHTML = input.type === 'text' ? LOGIN_HIDE_SVG : LOGIN_EYE_SVG;
+      }
+      return;
+    }
 
     if (action === 'close-sheet-backdrop') {
       if (e.target === $('sheetBackdrop')) App.closeSheet();
@@ -357,6 +408,9 @@
       state.language = lang;
       App.saveState();
       if (global.WebetuI18n) global.WebetuI18n.setLanguage(lang);
+      const langDlg = $('loginLangDialog');
+      if (langDlg && langDlg.open) langDlg.close();
+      updateLoginLangLabel(lang);
       if (isSheetOpen()) App.openAccountSheet();
       else renderActiveView();
       return;
@@ -668,12 +722,19 @@
       e.preventDefault();
       const user = $('loginUser').value.trim();
       const pass = $('loginPass').value;
-      if (!user || !pass) { showToast('أدخل رقم التسجيل وكلمة المرور', 'danger'); return; }
+      setLoginError('');
+      if (!user || !pass) { setLoginError('أدخل رقم التسجيل وكلمة المرور'); showToast('أدخل رقم التسجيل وكلمة المرور', 'danger'); return; }
       const policyChk = $('loginPolicyCheck');
       if (policyChk && !policyChk.checked) {
+        setLoginError('يرجى الموافقة على سياسة التطبيق أولاً');
         showToast('يرجى الموافقة على سياسة التطبيق أولاً', 'danger');
         return;
       }
+      const remChk = $('loginRemember');
+      try {
+        if (remChk && remChk.checked) localStorage.setItem(LOGIN_REMEMBER_KEY, user);
+        else localStorage.removeItem(LOGIN_REMEMBER_KEY);
+      } catch (_) {}
       state.policyAcceptedVersion = App.POLICY_VERSION;
       const btn = $('loginBtn');
       btn.disabled = true;
@@ -686,10 +747,11 @@
         showAppShell();
         await syncAllData({ silent: true, force: true });
       } catch (err) {
+        setLoginError(err.message || 'فشل تسجيل الدخول');
         showToast(err.message || 'فشل تسجيل الدخول', 'danger');
       } finally {
         btn.disabled = false;
-        btn.textContent = 'تسجيل الدخول';
+        btn.innerHTML = '<span>تسجيل الدخول</span><span class="login-arrow">' + LOGIN_ARROW_SVG + '</span>';
       }
       return;
     }
@@ -861,6 +923,20 @@
       global.WebetuI18n.setLanguage(App.state.language);
     }
     App.applyTheme();
+    initLoginExtras();
+    const remEl = App.$('loginRemember');
+    if (remEl) {
+      remEl.addEventListener('change', () => {
+        try {
+          if (!remEl.checked) localStorage.removeItem(LOGIN_REMEMBER_KEY);
+          else if (App.$('loginUser').value.trim()) localStorage.setItem(LOGIN_REMEMBER_KEY, App.$('loginUser').value.trim());
+        } catch (_) {}
+      });
+    }
+    ['loginUser', 'loginPass'].forEach(id => {
+      const el = App.$(id);
+      if (el) el.addEventListener('input', () => setLoginError(''));
+    });
 
     if (App.state.session && App.state.session.token) {
       await consumeNativeBackgroundUpdates();

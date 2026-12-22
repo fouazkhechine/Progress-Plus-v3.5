@@ -91,3 +91,27 @@ data clearing. No dependencies were added.
 - Not verified: no headless browser was available for screenshots, and no
   real login/APK build was run, so visual rendering on device and live API
   behaviour still need a manual check.
+
+## Login screen (v3.8.1)
+- Applied the WebEtu-Login prototype exactly to the login view: campus hero
+  scene (`www/assets/ui/login-campus.webp`), `PROGRES WebEtu` bar with
+  language button, bottom sheet with seal, welcome heading, matricule and
+  password fields with icons and eye toggle, remember-me checkbox, error
+  area, primary button with arrow, and secure note. Prototype fake status
+  bar/gesture bar and demo note omitted; the secure note is the app's
+  existing encrypted-connection text. Styles are scoped under `#loginView`
+  (plus `#loginLangDialog`); no other screen changed. Inter variable font
+  copied to `www/assets/fonts/` (was missing) and used only on login;
+  existing Cairo reused.
+- Wiring unchanged: same `loginForm`/`loginUser`/`loginPass`/`loginBtn`/
+  `loginPolicyCheck` ids and PROGRES login/session flow. Policy checkbox
+  and unofficial-app disclaimer kept inside the sheet. Login errors now
+  also show in the sheet error area (toast kept).
+- Language button opens a bottom-sheet dialog (Arabic/French/English)
+  using the existing i18n system; all login strings translate with
+  RTL/LTR switching and typed values survive (in-place translation).
+- Remember me stores the matricule only (`progress_remembered_matricule`
+  in localStorage), never the password; unchecking clears it.
+- Dark mode follows the app theme with pure-black background/sheet.
+- Creator credit "by Fouaz" added on the login screen and next to the
+  version line in Account/settings. Version bumped to 3.8.1.

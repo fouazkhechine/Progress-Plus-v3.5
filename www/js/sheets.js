@@ -157,7 +157,7 @@
       <button type="button" class="btn btn-danger-soft settings-logout-btn" data-action="logout">
         ${SHEET_ICONS.logout}<span>تسجيل الخروج</span>
       </button>
-      <div class="settings-version ltr">Progress Plus v${escapeHtml(App.APP_VERSION)}</div>
+      <div class="settings-version ltr">Progress Plus v${escapeHtml(App.APP_VERSION)} · by Fouaz</div>
     `);
     refreshNotifDiagUI();
   }
@@ -267,7 +267,7 @@
           ${ACCOUNT_ICONS.chevron}
         </button>
       </section>
-      <div class="settings-version ltr">Progress Plus v${escapeHtml(App.APP_VERSION)}</div>
+      <div class="settings-version ltr">Progress Plus v${escapeHtml(App.APP_VERSION)} · by Fouaz</div>
     `;
     if (global.WebetuI18n) global.WebetuI18n.scan(box);
   }
