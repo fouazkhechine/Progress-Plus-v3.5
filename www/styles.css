@@ -4359,3 +4359,41 @@ html[dir="ltr"] #loginView .login-arrow { transform: scaleX(-1); }
 @media (prefers-reduced-motion: reduce) {
   #loginView *, #loginLangDialog { animation: none !important; transition: none !important; }
 }
+
+/* Login layout fix: match the Figma/prototype screen exactly.
+   The app's global .field is column-direction and the old login shell
+   centered its children, which broke the hero width and field rows. */
+#loginView.wp-login {
+  align-items: stretch;
+  justify-content: flex-start;
+}
+#loginView .loginScene,
+#loginView .loginSheet {
+  width: 100%;
+  align-self: stretch;
+  flex-shrink: 0;
+}
+#loginView .loginScene { flex: 1 0 clamp(210px, 31dvh, 320px); }
+#loginView .loginBar { width: 100%; box-sizing: border-box; }
+#loginView .loginBrand { flex: none; white-space: nowrap; }
+#loginView .language { flex: none; white-space: nowrap; }
+#loginView .loginSheet .field {
+  flex-direction: row;
+  align-items: center;
+  box-sizing: border-box;
+}
+#loginView .loginSheet .field > svg { flex: none; }
+#loginView .loginSheet input {
+  direction: inherit;
+  text-align: start;
+  width: auto;
+}
+#loginView .loginSheet .ib { flex: none; }
+#loginView .login-policy {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  box-sizing: border-box;
+}
+#loginView .login-policy .policy-checkbox { flex: none; margin-top: 2px; }
+#loginView .login-policy .policy-check-text { flex: 1; min-width: 0; }

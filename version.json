@@ -1,6 +1,6 @@
 {
-  "latestVersion": "3.8.1",
-  "minRequiredVersion": "3.8.1",
-  "apkUrl": "https://github.com/fouazkhechine/Progress-Plus-v3.5/releases/download/v3.8.1/progress.apk",
-  "notes": "شاشة تسجيل دخول جديدة، by Fouaz، وتصميم WebEtu مع الوضع الداكن الأسود وثلاث لغات."
+  "latestVersion": "3.8.2",
+  "minRequiredVersion": "3.8.2",
+  "apkUrl": "https://github.com/fouazkhechine/Progress-Plus-v3.5/releases/download/v3.8.2/progress.apk",
+  "notes": "إصلاح تخطيط شاشة تسجيل الدخول لتطابق التصميم تماماً في الوضعين الفاتح والداكن."
 }
