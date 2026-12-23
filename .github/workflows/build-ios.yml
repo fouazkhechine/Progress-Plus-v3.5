@@ -1,0 +1,87 @@
+name: Build Progress iOS (unsigned)
+
+# Builds an UNSIGNED iOS app on a macOS runner, mirroring the Android flow:
+# the ios/ project is generated here in CI and is not committed to the repo.
+#
+# IMPORTANT: the resulting progress-ios-unsigned.ipa is NOT signed. It cannot
+# be installed on a normal iPhone. Installing requires an Apple Developer
+# account ($99/year) for signing + TestFlight/App Store distribution
+# (see IOS.md). Sideloading tools can re-sign it with a personal Apple ID,
+# with the usual 7-day expiry on free accounts.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master, ios-version]
+
+jobs:
+  build-ios:
+    runs-on: macos-14
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Add iOS platform if missing
+        run: |
+          if [ ! -d ios ]; then
+            npx cap add ios
+          fi
+
+      - name: Sync Capacitor iOS
+        run: npx cap sync ios
+
+      - name: Setup iOS icon, Info.plist and version
+        run: node scripts/setup-ios-icons.mjs
+
+      - name: Build unsigned (device, Release)
+        run: |
+          xcodebuild \
+            -workspace ios/App/App.xcworkspace \
+            -scheme App \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            build
+
+      - name: Package unsigned IPA
+        run: |
+          APP_PATH=$(find build/Build/Products -maxdepth 2 -name "*.app" -type d | head -n 1)
+          echo "Built app: $APP_PATH"
+          test -n "$APP_PATH"
+          rm -rf Payload progress-ios-unsigned.ipa
+          mkdir Payload
+          cp -R "$APP_PATH" Payload/Progress.app
+          zip -r progress-ios-unsigned.ipa Payload
+          ls -lh progress-ios-unsigned.ipa
+
+      - name: Upload unsigned IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: progress-ios-unsigned
+          path: progress-ios-unsigned.ipa
+
+      # ------------------------------------------------------------------
+      # TODO (future, signed TestFlight build) — disabled until Khechine has
+      # an Apple Developer account. Required GitHub secrets:
+      #   APPLE_CERTIFICATE_BASE64        .p12 distribution certificate, base64
+      #   APPLE_CERTIFICATE_PASSWORD      .p12 password
+      #   APPLE_PROVISIONING_PROFILE_BASE64  App Store provisioning profile, base64
+      #   APP_STORE_CONNECT_KEY_ID        App Store Connect API key id
+      #   APP_STORE_CONNECT_ISSUER_ID     App Store Connect issuer id
+      #   APP_STORE_CONNECT_PRIVATE_KEY   .p8 API key contents
+      # Steps would be: import certificate into a temporary keychain, install
+      # provisioning profile, xcodebuild archive with manual signing,
+      # xcodebuild -exportArchive with an ExportOptions.plist (method:
+      # app-store), then upload with xcrun altool / notarytool using the
+      # App Store Connect API key. See IOS.md for the full path.
+      # ------------------------------------------------------------------
