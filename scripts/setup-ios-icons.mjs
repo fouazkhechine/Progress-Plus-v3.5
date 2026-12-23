@@ -78,6 +78,65 @@ if (fs.existsSync(plistPath)) {
   // Drop the iPad-specific orientation list too, if Capacitor generated one.
   plist = plist.replace(/\t<key>UISupportedInterfaceOrientations~ipad<\/key>\s*<array>[\s\S]*?<\/array>\n?/, '');
 
+  // ---- App Transport Security exceptions for official servers ----
+  // iOS ATS is stricter than Android: it requires TLS 1.2+ with forward
+  // secrecy and a complete certificate chain. The MESRS/ONOU servers
+  // (api-webetu.mesrs.dz, progres.mesrs.dz, mybus.mesrs.dz, gs-api.onou.dz)
+  // fail that check ("A TLS error caused the secure connection to fail" at
+  // login) while Android accepts them. Relax TLS only for those official
+  // domains and their subdomains; HTTPS is still required (no insecure
+  // HTTP loads), and every other host keeps full ATS.
+  const atsException = (domain) => [
+    `\t\t\t<key>${domain}</key>`,
+    '\t\t\t<dict>',
+    '\t\t\t\t<key>NSIncludesSubdomains</key>',
+    '\t\t\t\t<true/>',
+    '\t\t\t\t<key>NSExceptionAllowsInsecureHTTPLoads</key>',
+    '\t\t\t\t<false/>',
+    '\t\t\t\t<key>NSExceptionMinimumTLSVersion</key>',
+    '\t\t\t\t<string>TLSv1.0</string>',
+    '\t\t\t\t<key>NSExceptionRequiresForwardSecrecy</key>',
+    '\t\t\t\t<false/>',
+    '\t\t\t</dict>'
+  ].join('\n');
+  const atsBlock = [
+    '\t<key>NSAppTransportSecurity</key>',
+    '\t<dict>',
+    '\t\t<key>NSExceptionDomains</key>',
+    '\t\t<dict>',
+    atsException('mesrs.dz'),
+    atsException('onou.dz'),
+    '\t\t</dict>',
+    '\t</dict>'
+  ].join('\n');
+
+  // Remove any existing NSAppTransportSecurity entry (balanced <dict>
+  // scan) so re-runs replace it deterministically instead of duplicating.
+  const atsKeyIdx = plist.indexOf('<key>NSAppTransportSecurity</key>');
+  if (atsKeyIdx !== -1) {
+    const dictStart = plist.indexOf('<dict>', atsKeyIdx);
+    if (dictStart !== -1) {
+      const tagRe = /<\/?dict>/g;
+      tagRe.lastIndex = dictStart;
+      let depth = 0;
+      let end = -1;
+      let m;
+      while ((m = tagRe.exec(plist)) !== null) {
+        depth += m[0] === '<dict>' ? 1 : -1;
+        if (depth === 0) { end = tagRe.lastIndex; break; }
+      }
+      if (end !== -1) {
+        // Also swallow the indentation before the key and trailing newline.
+        const lineStart = plist.lastIndexOf('\n', atsKeyIdx) + 1;
+        const after = plist[end] === '\n' ? end + 1 : end;
+        plist = plist.slice(0, lineStart) + plist.slice(after);
+      }
+    }
+  }
+  // Insert before the root </dict> that closes the plist.
+  const rootClose = plist.lastIndexOf('</dict>');
+  plist = plist.slice(0, rootClose) + atsBlock + '\n' + plist.slice(rootClose);
+
   fs.writeFileSync(plistPath, plist, 'utf8');
 } else {
   console.warn('Info.plist not found at ' + plistPath + ' — skipping plist edits.');
