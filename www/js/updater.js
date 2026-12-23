@@ -6,6 +6,12 @@
   const FALLBACK_APK_URL = 'https://github.com/fouazkhechine/Progress-Plus-v3.5/releases/latest/download/progress.apk';
   const ALLOWED_UPDATE_HOSTS = ['github.com', 'raw.githubusercontent.com', 'objects.githubusercontent.com'];
 
+  // iOS updates come via TestFlight/App Store; the APK updater must never run there.
+  function isIOS() {
+    try { return !!(global.Capacitor && typeof global.Capacitor.getPlatform === 'function' && global.Capacitor.getPlatform() === 'ios'); }
+    catch (_) { return false; }
+  }
+
   function parseSemver(v) {
     const clean = String(v || '0.0.0').trim().replace(/^v/i, '').split('-')[0];
     const parts = clean.split('.').map(n => parseInt(n, 10));
@@ -174,6 +180,10 @@
   }
 
   async function checkForAppUpdates({ manual = false } = {}) {
+    if (isIOS()) {
+      if (manual) App.showToast('التحديثات على iOS تتم عبر TestFlight أو App Store', 'ok');
+      return false;
+    }
     // Enforce cached forced update immediately even when offline
     if (App.state.forcedUpdate && App.state.forcedUpdate.minRequiredVersion) {
       if (compareVersions(App.APP_VERSION, App.state.forcedUpdate.minRequiredVersion) < 0) {

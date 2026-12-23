@@ -4397,3 +4397,8 @@ html[dir="ltr"] #loginView .login-arrow { transform: scaleX(-1); }
 }
 #loginView .login-policy .policy-checkbox { flex: none; margin-top: 2px; }
 #loginView .login-policy .policy-check-text { flex: 1; min-width: 0; }
+
+
+/* iOS safe-area: keep headers below the notch/Dynamic Island.
+   env() insets are 0 on Android, so Android layout is unchanged. */
+.topbar, .wp-home-header { padding-top: calc(9px + env(safe-area-inset-top)); }

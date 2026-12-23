@@ -341,6 +341,7 @@
     'يتوفر إصدار جديد من Progress Plus مع تحسينات في الأداء والتجربة.': ['Une nouvelle version de Progress Plus est disponible avec des améliorations de performance et d’expérience.', 'A new version of Progress Plus is available with performance and experience improvements.'],
     'لاحقاً': ['Plus tard', 'Later'],
     'تحميل التحديث': ['Télécharger la mise à jour', 'Download update'],
+    'التحديثات على iOS تتم عبر TestFlight أو App Store': ['Sur iOS, les mises à jour passent par TestFlight ou l’App Store', 'On iOS, updates come via TestFlight or the App Store'],
     'تعذّر التحقق من التحديثات — تأكد من الاتصال بالإنترنت': ['Impossible de vérifier les mises à jour — vérifiez votre connexion Internet', 'Could not check for updates — check your internet connection'],
     'تصميم WebEtu الجديد، الوضع الداكن الأسود، وثلاث لغات: العربية والفرنسية والإنجليزية.': ['Nouveau design WebEtu, mode sombre noir et trois langues : arabe, français et anglais.', 'New WebEtu design, black dark mode, and three languages: Arabic, French and English.'],
 
