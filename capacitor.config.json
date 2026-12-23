@@ -10,6 +10,10 @@
     "allowMixedContent": false,
     "webContentsDebuggingEnabled": false
   },
+  "ios": {
+    "backgroundColor": "#000000",
+    "contentInset": "never"
+  },
   "plugins": {
     "CapacitorHttp": {
       "enabled": true

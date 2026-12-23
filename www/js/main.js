@@ -57,6 +57,10 @@
   }
 
   function getBackgroundSyncPlugin() {
+    // BackgroundSync is an Android-only native plugin (WorkManager); no-op on iOS.
+    try {
+      if (global.Capacitor && typeof global.Capacitor.getPlatform === 'function' && global.Capacitor.getPlatform() === 'ios') return null;
+    } catch (_) {}
     return (global.Capacitor && global.Capacitor.Plugins && global.Capacitor.Plugins.BackgroundSync) || null;
   }
 

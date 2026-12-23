@@ -9,6 +9,11 @@
     return (global.Capacitor && global.Capacitor.Plugins && global.Capacitor.Plugins.LocalNotifications) || null;
   }
 
+  function isIOS() {
+    try { return !!(global.Capacitor && typeof global.Capacitor.getPlatform === 'function' && global.Capacitor.getPlatform() === 'ios'); }
+    catch (_) { return false; }
+  }
+
   function errToStr(err) {
     if (!err) return '';
     return String(err.message || err.errorMessage || err.code || err).slice(0, 180);
@@ -16,7 +21,7 @@
 
   async function ensureNotifChannel() {
     const plug = getLocalNotifPlugin();
-    if (!plug || notifChannelReady || typeof plug.createChannel !== 'function') return;
+    if (!plug || notifChannelReady || isIOS() || typeof plug.createChannel !== 'function') return; // channels are Android-only
     try {
       await plug.createChannel({
         id: NOTIF_CHANNEL_ID,
@@ -36,7 +41,7 @@
 
   async function checkExactAlarmStatus() {
     const plug = getLocalNotifPlugin();
-    if (!plug || typeof plug.checkExactNotificationSetting !== 'function') return 'unknown';
+    if (!plug || isIOS() || typeof plug.checkExactNotificationSetting !== 'function') return 'unknown'; // exact alarms are Android-only
     try {
       const res = await plug.checkExactNotificationSetting();
       return String((res && res.exact_alarm) || 'unknown');
@@ -77,11 +82,15 @@
   }
 
   async function safeSchedulePluginNotifs(plug, rawNotifications) {
-    const notifications = (rawNotifications || []).map(n => ({
-      ...n,
-      title: translateNotifText(n.title),
-      body: translateNotifText(n.body)
-    }));
+    const notifications = (rawNotifications || []).map(n => {
+      const copy = { ...n, title: translateNotifText(n.title), body: translateNotifText(n.body) };
+      if (isIOS()) {
+        // Android-only notification options; iOS ignores/rejects some of them.
+        delete copy.channelId; delete copy.smallIcon; delete copy.iconColor;
+        if (copy.schedule) { copy.schedule = { ...copy.schedule }; delete copy.schedule.allowWhileIdle; }
+      }
+      return copy;
+    });
     try {
       await plug.schedule({ notifications });
       return true;

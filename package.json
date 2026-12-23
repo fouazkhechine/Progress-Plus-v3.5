@@ -6,12 +6,15 @@
   "scripts": {
     "cap:sync": "npx cap sync android",
     "icons:setup": "node scripts/setup-android-icons.mjs",
-    "bg:setup": "node scripts/setup-android-background.mjs"
+    "bg:setup": "node scripts/setup-android-background.mjs",
+    "cap:sync:ios": "npx cap sync ios",
+    "ios:icons": "node scripts/setup-ios-icons.mjs"
   },
   "dependencies": {
     "@capacitor/android": "6.1.2",
     "@capacitor/core": "6.1.2",
     "@capacitor/filesystem": "6.0.4",
+    "@capacitor/ios": "6.1.2",
     "@capacitor/local-notifications": "6.1.0",
     "@capacitor/preferences": "6.0.4",
     "@capacitor/share": "6.0.4"
